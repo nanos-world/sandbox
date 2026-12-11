@@ -21,8 +21,8 @@ LightGun.tips = {
 
 -- Light Configuration
 LightGun.configs = {
-	type =			PersistentConfigSystem.GetConfig("LightGun",	"type")			or LAMP_TYPES[1].id,
-	cable_length =	PersistentConfigSystem.GetConfig("LightGun",	"cable_length")	or 100,
+	type =			PersistentConfigSystem.GetConfig("LightGun",	"type", LAMP_TYPES[1].id),
+	cable_length =	PersistentConfigSystem.GetConfig("LightGun",	"cable_length", 100),
 }
 
 -- A type saved by an older version may be gone
