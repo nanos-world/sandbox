@@ -13,8 +13,8 @@ WireGun.tutorials = {
 
 -- WireGun Configurations
 WireGun.configs = {
-	wire_color =	PersistentConfigSystem.GetConfig("WireGun",	"wire_color")	or Color.BLACK,
-	show_wire =		PersistentConfigSystem.GetConfig("WireGun",	"show_wire")	or true,
+	wire_color =	PersistentConfigSystem.GetConfig("WireGun",	"wire_color", Color.BLACK),
+	show_wire =		PersistentConfigSystem.GetConfig("WireGun",	"show_wire", true),
 }
 
 -- Tool Trace Debug Settings

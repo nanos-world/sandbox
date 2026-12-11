@@ -21,10 +21,10 @@ BalloonGun.tips = {
 
 -- Balloon Configuration
 BalloonGun.configs = {
-	asset =					PersistentConfigSystem.GetConfig("BalloonGun",	"asset")				or "nanos-world::SM_Balloon_01",
-	force =					PersistentConfigSystem.GetConfig("BalloonGun",	"force")				or 100, -- (x1000)
-	max_length =			PersistentConfigSystem.GetConfig("BalloonGun",	"max_length")			or 100,
-	length_randomness =		PersistentConfigSystem.GetConfig("BalloonGun",	"length_randomness")	or 15, -- %
+	asset =					PersistentConfigSystem.GetConfig("BalloonGun",	"asset", "nanos-world::SM_Balloon_01"),
+	force =					PersistentConfigSystem.GetConfig("BalloonGun",	"force", 100), -- (x1000)
+	max_length =			PersistentConfigSystem.GetConfig("BalloonGun",	"max_length", 100),
+	length_randomness =		PersistentConfigSystem.GetConfig("BalloonGun",	"length_randomness", 15), -- %
 }
 
 -- Tool Trace Debug Settings
