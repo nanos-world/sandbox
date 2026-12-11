@@ -15,9 +15,9 @@ WheelGun.tutorials = {
 
 -- Tool Configuration
 WheelGun.configs = {
-	asset =				PersistentConfigSystem.GetConfig("WheelGun", "asset")				or "nanos-world::SM_Offroad_Tire",
-	force =				PersistentConfigSystem.GetConfig("WheelGun", "force")				or 1000, -- (x1000)
-	start_activated =	PersistentConfigSystem.GetConfig("WheelGun", "start_activated")		or true,
+	asset =				PersistentConfigSystem.GetConfig("WheelGun", "asset", "nanos-world::SM_Offroad_Tire"),
+	force =				PersistentConfigSystem.GetConfig("WheelGun", "force", 1000), -- (x1000)
+	start_activated =	PersistentConfigSystem.GetConfig("WheelGun", "start_activated", true),
 	scale =				1,
 	is_reversed =		false,
 }

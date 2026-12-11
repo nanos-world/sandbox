@@ -15,7 +15,7 @@ ButtonGun.tutorials = {
 
 -- Button Configuration
 ButtonGun.configs = {
-	style =	PersistentConfigSystem.GetConfig("ButtonGun", "style") or BUTTON_STYLES[1].id,
+	style =	PersistentConfigSystem.GetConfig("ButtonGun", "style", BUTTON_STYLES[1].id),
 }
 
 local function GetStyleMesh(style_id)
