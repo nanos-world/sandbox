@@ -24,10 +24,12 @@ Tutorials.key_aliases = {
 
 --- Parses tutorial entries into the format the HUD UI renders.
 --- Each entry declares one instruction, with either a single `key` or, for key combos, a `keys` list of every key to display together.
+--- `Undo` entries always render last, as it is a global action shared by every tool.
 ---@param keys_data sandbox.Tutorials.Entry[] Entries to parse.
 ---@return sandbox.Tutorials.ParsedEntry[] keys_parsed Parsed entries.
 function Tutorials.Parse(keys_data)
 	local keys_parsed = {}
+	local undo_entries = {}
 
 	for i = 1, #keys_data do
 		local key_data = keys_data[i]
@@ -46,7 +48,18 @@ function Tutorials.Parse(keys_data)
 			key_icons[k] = Input.GetKeyIcon(mapped_key)
 		end
 
-		keys_parsed[i] = { image = key_icons[1], images = key_icons, text = key_data.text }
+		local parsed_entry = { image = key_icons[1], images = key_icons, text = key_data.text }
+
+		-- Undo is a global action, so it is always displayed at the bottom
+		if (key_data.key == "Undo") then
+			table.insert(undo_entries, parsed_entry)
+		else
+			table.insert(keys_parsed, parsed_entry)
+		end
+	end
+
+	for i = 1, #undo_entries do
+		keys_parsed[#keys_parsed + 1] = undo_entries[i]
 	end
 
 	return keys_parsed
