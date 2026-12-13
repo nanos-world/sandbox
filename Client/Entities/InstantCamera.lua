@@ -108,11 +108,11 @@ function InstantCamera:OnGrab(character)
 
 	-- TODO generic on Grab?
 	-- Adds tutorial on screen
-	Tutorials.Show("Instant Camera", "Takes photographs and have it printed immediately", {
-		{ key = "LeftMouseButton",	text = "takes a photo" },
-		{ key = "Undo",				text = "undo last photo" },
-		{ key = "MouseScrollUp",	text = "rotate camera" },
-		{ key = "RightMouseButton",	text = "change rotation direction" },
+	Tutorials.Show("Instant Camera", "Take a photograph and have it printed immediately", {
+		{ key = "LeftClick",		text = "take a photo" },
+		{ key = "Undo",				text = "undo last action" },
+		{ key = "MiddleClick",		text = "rotate the camera" },
+		{ keys = { "RightClick", "MiddleClick" },	text = "change rotation direction" },
 	})
 end
 

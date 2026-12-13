@@ -9,7 +9,7 @@ ThrusterGun.description = "Spawns a thruster attached to objects to push them"
 -- Tool Tutorials
 ThrusterGun.tutorials = {
 	{ key = "LeftClick",	text = "spawn thruster" },
-	{ key = "Undo",			text = "undo last spawn" },
+	{ key = "Undo",			text = "undo last action" },
 	{ key = "ContextMenu",	text = "thruster settings" },
 }
 

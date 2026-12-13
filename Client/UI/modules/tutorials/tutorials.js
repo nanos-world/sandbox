@@ -40,19 +40,29 @@ Tutorials.ToggleTutorial = function(has_tutorial, title, description, tutorial_l
 		tutorial_description.textContent = description;
 
 		for (let tutorial in tutorial_list) {
-			let image = tutorial_list[tutorial].image;
+			let images = tutorial_list[tutorial].images || [tutorial_list[tutorial].image];
 			let text = tutorial_list[tutorial].text;
-
-			const tutorial_item_image = document.createElement("img");
-			tutorial_item_image.classList.add("tutorial_key");
-			tutorial_item_image.src = image;
-
-			const tutorial_item_text = document.createElement("span");
-			tutorial_item_text.textContent = text;
 
 			const tutorial_item = document.createElement("span");
 			tutorial_item.classList.add("tutorial");
-			tutorial_item.appendChild(tutorial_item_image);
+
+			for (let index = 0; index < images.length; index++) {
+				// Inserts a separator between combo keys (e.g. Right Mouse + Mouse Wheel)
+				if (index > 0) {
+					const tutorial_item_key_separator = document.createElement("span");
+					tutorial_item_key_separator.classList.add("tutorial_key_separator");
+					tutorial_item_key_separator.textContent = "+";
+					tutorial_item.appendChild(tutorial_item_key_separator);
+				}
+
+				const tutorial_item_image = document.createElement("img");
+				tutorial_item_image.classList.add("tutorial_key");
+				tutorial_item_image.src = images[index];
+				tutorial_item.appendChild(tutorial_item_image);
+			}
+
+			const tutorial_item_text = document.createElement("span");
+			tutorial_item_text.textContent = text;
 			tutorial_item.appendChild(tutorial_item_text);
 
 			tutorial_body.appendChild(tutorial_item);

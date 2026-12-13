@@ -8,8 +8,8 @@ ButtonGun.description = "Spawns a Button attached to objects"
 
 -- Tool Tutorials
 ButtonGun.tutorials = {
-	{ key = "LeftClick",	text = "spawn Button" },
-	{ key = "Undo",			text = "undo last spawn" },
+	{ key = "LeftClick",	text = "spawn a button" },
+	{ key = "Undo",			text = "undo last action" },
 	{ key = "ContextMenu",	text = "button style" },
 }
 

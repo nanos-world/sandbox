@@ -9,7 +9,7 @@ LightGun.description = "Spawns a Lamp on a surface: wall lamps fixed on it, the 
 -- Tool Tutorials
 LightGun.tutorials = {
 	{ key = "LeftClick",	text = "spawn light" },
-	{ key = "Undo",			text = "undo last spawn" },
+	{ key = "Undo",			text = "undo last action" },
 	{ key = "ContextMenu",	text = "light settings" },
 }
 

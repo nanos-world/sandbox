@@ -8,17 +8,17 @@ PhysicsGun.description = "Grab, move, rotate, and freeze physics objects from a 
 -- Tool Tutorials
 PhysicsGun.tutorials = {
 	{ key = "LeftClick", 		text = "grab object" },
-	{ key = "RightMouseButton", text = "freeze object while grabbing" },
-	{ key = "MouseScrollUp", 	text = "increase/decrease beam size while grabbing" },
+	{ key = "RightClick", 		text = "freeze object while grabbing" },
+	{ key = "MiddleClick", 		text = "move object closer/farther while grabbing" },
 	{ key = "E", 				text = "rotate object while grabbing" },
-	{ key = "LeftShift", 		text = "snap to grid while rotating" },
+	{ keys = { "E", "LeftShift" },	text = "snap to grid while rotating" },
 }
 
 -- Tool Tips
 PhysicsGun.tips = {
-	"while using a Physics Gun, press with the Right Click to freeze the object",
-	"you can rotate the object you are moving while holding E key and Mouse Wheel",
-	"you can approximate the object you are moving with Mouse Wheel",
+	"while using a Physics Gun, press the Right Click to freeze the object",
+	"you can rotate the object you are moving by holding E and moving the Mouse",
+	"you can move the object closer or farther with the Mouse Wheel",
 }
 
 -- PhysicsGun variables

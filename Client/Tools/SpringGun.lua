@@ -9,7 +9,7 @@ SpringGun.description = "Creates a spring joint between two objects"
 -- Tool Tutorials
 SpringGun.tutorials = {
 	{ key = "LeftClick",	text = "attach spring" },
-	{ key = "Undo",			text = "undo last spring" },
+	{ key = "Undo",			text = "undo last action" },
 	{ key = "ContextMenu",	text = "spring settings" },
 }
 

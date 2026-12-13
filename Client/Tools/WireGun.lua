@@ -8,7 +8,7 @@ WireGun.description = "Connects two devices with a wire, to enable interactions 
 -- Tool Tutorials
 WireGun.tutorials = {
 	{ key = "LeftClick",	text = "wire/unwire object" },
-	{ key = "Undo",			text = "undo wire" },
+	{ key = "Undo",			text = "undo last action" },
 }
 
 -- WireGun Configurations

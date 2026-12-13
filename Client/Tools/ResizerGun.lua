@@ -9,7 +9,7 @@ ResizerGun.description = "Select an object and resize it with the mouse wheel"
 ResizerGun.tutorials = {
 	{ key = "LeftClick",		text = "select object" },
 	{ key = "R",				text = "reset scale" },
-	{ key = "MouseScrollUp",	text = "scale" },
+	{ key = "MiddleClick",		text = "scale" },
 }
 
 ResizerGun.tips = {

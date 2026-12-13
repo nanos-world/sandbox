@@ -9,7 +9,7 @@ BalloonGun.description = "Spawns a balloon you can attach to objects to lift the
 -- Tool Tutorials
 BalloonGun.tutorials = {
 	{ key = "LeftClick",	text = "spawn balloon" },
-	{ key = "Undo",			text = "undo last spawn" },
+	{ key = "Undo",			text = "undo last action" },
 	{ key = "ContextMenu",	text = "balloon settings" },
 }
 

@@ -9,7 +9,7 @@ BallSocketGun.description = "Creates a ball-and-socket joint between two objects
 -- Tool Tutorials
 BallSocketGun.tutorials = {
 	{ key = "LeftClick",	text = "attach ball socket" },
-	{ key = "Undo",			text = "undo last ball socket" },
+	{ key = "Undo",			text = "undo last action" },
 }
 
 -- Tool Trace Debug Settings

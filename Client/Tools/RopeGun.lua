@@ -9,7 +9,7 @@ RopeGun.description = "Tie two objects together with a rope constraint"
 -- Tool Tutorials
 RopeGun.tutorials = {
 	{ key = "LeftClick",	text = "attach rope" },
-	{ key = "Undo",			text = "undo last rope" },
+	{ key = "Undo",			text = "undo last action" },
 }
 
 -- Tool Trace Debug Settings
