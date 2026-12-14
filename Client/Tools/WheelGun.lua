@@ -9,7 +9,7 @@ WheelGun.description = "Spawns a wheel attached to objects"
 -- Tool Tutorials
 WheelGun.tutorials = {
 	{ key = "LeftClick",	text = "spawn wheel" },
-	{ key = "Undo",			text = "undo last spawn" },
+	{ key = "Undo",			text = "undo last action" },
 	{ key = "ContextMenu",	text = "wheel settings" },
 }
 

@@ -9,7 +9,7 @@ ElasticGun.description = "Connect two objects with an elastic joint (spring). Tu
 -- Tool Tutorials
 ElasticGun.tutorials = {
 	{ key = "LeftClick",	text = "attach elastic" },
-	{ key = "Undo",			text = "undo last elastic" },
+	{ key = "Undo",			text = "undo last action" },
 }
 
 -- Tool Trace Debug Settings

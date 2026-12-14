@@ -9,7 +9,7 @@ TrailGun.description = "Spawns a visual trail emitter attached to objects"
 -- Tool Tutorials
 TrailGun.tutorials = {
 	{ key = "LeftClick",	text = "spawn trail" },
-	{ key = "Undo",			text = "undo last spawn" },
+	{ key = "Undo",			text = "undo last action" },
 }
 
 -- Tool Trace Debug Settings

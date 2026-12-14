@@ -9,7 +9,7 @@ WeldGun.description = "Weld two objects together so they are connected by a rigi
 -- Tool Tutorials
 WeldGun.tutorials = {
 	{ key = "LeftClick",	text = "weld object" },
-	{ key = "Undo",			text = "undo last weld" },
+	{ key = "Undo",			text = "undo last action" },
 }
 
 -- Tool Trace Debug Settings

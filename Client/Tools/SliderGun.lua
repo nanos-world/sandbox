@@ -8,8 +8,8 @@ SliderGun.description = "Attach two objects together so they are connected by a 
 
 -- Tool Tutorials
 SliderGun.tutorials = {
-	{ key = "LeftClick",	text = "slider object" },
-	{ key = "Undo",			text = "undo last slider" },
+	{ key = "LeftClick",	text = "attach slider" },
+	{ key = "Undo",			text = "undo last action" },
 }
 
 -- Tool Trace Debug Settings
