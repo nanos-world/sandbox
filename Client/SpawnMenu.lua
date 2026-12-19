@@ -96,7 +96,7 @@ SpawnMenu.Open = function()
 
 	-- Prevent opening spawn menu while inside a vehicle
 	local character = local_player:GetControlledCharacter()
-	if (not character or (character.GetVehicle and character:GetVehicle())) then return end
+	if (character and character.GetVehicle and character:GetVehicle()) then return end
 
 	SpawnMenu.is_opened = true
 
