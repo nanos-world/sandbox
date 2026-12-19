@@ -21,9 +21,11 @@ function PersistentConfigSystem.SaveConfig(class_name, config, value)
 	overridden_configs[config] = value
 end
 
-function PersistentConfigSystem.GetConfig(class_name, config_name)
+function PersistentConfigSystem.GetConfig(class_name, config_name, default_value)
 	local overridden_configs = PersistentConfigSystem.overridden_configs[class_name]
-	if (not overridden_configs) then return nil end
+	if (not overridden_configs) then return default_value end
 
-	return overridden_configs[config_name]
+	local value = overridden_configs[config_name]
+	if (value == nil) then return default_value end
+	return value
 end
