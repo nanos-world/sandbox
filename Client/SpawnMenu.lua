@@ -91,6 +91,13 @@ SpawnMenu.Close = function()
 end
 
 SpawnMenu.Open = function()
+	local local_player = Client.GetLocalPlayer()
+	if (not local_player) then return end
+
+	-- Prevent opening spawn menu while inside a vehicle
+	local character = local_player:GetControlledCharacter()
+	if (character and character.GetVehicle and character:GetVehicle()) then return end
+
 	SpawnMenu.is_opened = true
 
 	Sandbox.HUD:CallEvent("ToggleSpawnMenuVisibility", true)
@@ -138,7 +145,7 @@ Sandbox.HUD:Subscribe("SpawnItem", function(category, asset_id)
 	local end_location = start_location + direction * trace_max_distance
 
 	-- Traces for world things
-    local trace_result = Trace.LineSingle(start_location, end_location, CollisionChannel.WorldStatic | CollisionChannel.WorldDynamic | CollisionChannel.Water, TraceMode.TraceOnlyVisibility)
+	local trace_result = Trace.LineSingle(start_location, end_location, CollisionChannel.WorldStatic | CollisionChannel.WorldDynamic | CollisionChannel.Water, TraceMode.TraceOnlyVisibility)
 
 	local spawn_location = end_location
 
