@@ -91,6 +91,15 @@ SpawnMenu.Close = function()
 end
 
 SpawnMenu.Open = function()
+	-- Prevent opening spawn menu while inside a vehicle
+	local local_player = Client.GetLocalPlayer()
+	if (local_player) then
+		local character = local_player:GetControlledCharacter()
+		if (character and character:GetVehicle()) then
+			return
+		end
+	end
+
 	SpawnMenu.is_opened = true
 
 	Sandbox.HUD:CallEvent("ToggleSpawnMenuVisibility", true)
