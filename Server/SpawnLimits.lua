@@ -35,6 +35,17 @@ end
 
 -- Validates if a player can spawn an item
 function Sandbox.ValidateSpawnLimits(player, ID)
+	-- Guard against invalid player
+	if (not NanosUtils.IsEntityValid(player)) then
+		return false
+	end
+
+	-- When enabled, refuse spawns from a player who does not possess a Character
+	if (SANDBOX_CUSTOM_SETTINGS.require_possession_to_spawn and not player:GetControlledCharacter()) then
+		Events.CallRemote("AddNotification", player, Reliability.Reliable, NotificationType.Warning, "REQUIRE_POSSESSION_TO_SPAWN", "you must possess a character to spawn items.", 3, 0, true)
+		return false
+	end
+
 	if (Sandbox.IsUnderSpawnLimit(ID)) then
 		return true
 	end

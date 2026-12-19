@@ -57,6 +57,7 @@ All settings can be changed in the New Game menu, in `Config.toml` or through th
 | `enable_default_sky` | `true` | Overrides the map lights with Ultra Dynamic Sky |
 | `enable_noclip` | `true` | Players can noclip |
 | `enable_pvp` | `true` | Players can damage each other |
+| `require_possession_to_spawn` | `false` | Prevents players who are not possessing a character from spawning entities |
 | `max_props` | `1000` | Max props per player |
 | `max_weapons` | `100` | Max weapons per player |
 | `max_vehicles` | `50` | Max vehicles per player |
