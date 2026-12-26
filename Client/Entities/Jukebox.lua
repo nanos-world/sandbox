@@ -110,10 +110,24 @@ function Jukebox:UpdateSound(restart)
 	self.sound = Sound(self:GetLocation(), song, false, false, SoundType.Music, volume, 1, JUKEBOX_INNER_RADIUS, distance, AttenuationFunction.NaturalSound, true, loop_mode, false)
 	self.sound:AttachTo(self, AttachmentRule.SnapToTarget, "", 0)
 
-	-- Late joiners and shuffle toggles land where everyone else is; past the end it wraps, as it would have looped
-	local elapsed = math.max(0, (Client.GetTime() - (self:GetValue("SongStartedAt") or Client.GetTime())) / 1000)
-	local duration = self.sound:GetDuration()
-	self.sound:Play(duration > 0 and elapsed % duration or 0)
+	-- Seek after the file is ready so the offset includes the time spent loading
+	local function play_loaded(sound, success)
+		if (not success or not self:IsValid() or self.sound ~= sound or not sound:IsValid()) then return end
+
+		-- Late joiners and shuffle toggles use the server start time and wrap past the end as if the song had looped
+		local now = Client.GetTime()
+		local elapsed = math.max(0, (now - (self:GetValue("SongStartedAt") or now)) / 1000)
+		local duration = sound:GetDuration()
+
+		sound:Play(duration > 0 and elapsed % duration or 0)
+	end
+
+	-- Cached songs and clients predating asynchronous Sounds are ready immediately
+	if (not self.sound:IsAssetLoaded()) then
+		self.sound:Subscribe("AssetLoad", play_loaded)
+	else
+		play_loaded(self.sound, true)
+	end
 end
 
 function Jukebox:OnSpawn()
