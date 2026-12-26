@@ -182,10 +182,17 @@ Events.SubscribeRemote("ChangeCharacter", function(player, class_name)
 	if not class then return end
 
 	local location, rotation, picked_item, view_mode = nil, nil, nil, nil
+	local items = {}
 
 	if (character) then
 		if (character.GetPicked) then
 			picked_item = character:GetPicked()
+		end
+
+		-- Removes the items before destroying the Character
+		items = Sandbox.Inventory.GetItems(character)
+		for _, item in ipairs(items) do
+			Sandbox.Inventory.Remove(character, item)
 		end
 
 		-- Read before Destroy, as being unpossessed resets the View Mode to TPS2
@@ -213,8 +220,10 @@ Events.SubscribeRemote("ChangeCharacter", function(player, class_name)
 		new_character:SetViewMode(view_mode)
 	end
 
-	-- Restore picked up item
-	if (picked_item and picked_item:IsValid() and new_character.PickUp) then
-		new_character:PickUp(picked_item)
+	-- Restore the items
+	if (new_character.PickUp) then
+		for _, item in ipairs(items) do
+			if (item:IsValid()) then Sandbox.Inventory.Give(new_character, item, { equip = item == picked_item }) end
+		end
 	end
 end)

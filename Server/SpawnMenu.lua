@@ -71,11 +71,12 @@ SpawnMenu.SpawnItem = function(player, tab, id, spawn_location, spawn_rotation)
 				-- Stores the old Aim Mode
 				local current_aiming_mode = character:GetWeaponAimMode()
 
-				-- Destroys the current picked up item
-				local current_picking_weapon = character:GetPicked()
-				if (current_picking_weapon) then current_picking_weapon:Destroy() end
+				-- Destroys the same item if already in the inventory
+				for _, other_item in ipairs(Sandbox.Inventory.GetItems(character)) do
+					if (other_item:GetClass() == item:GetClass()) then other_item:Destroy() end
+				end
 
-				character:PickUp(item)
+				Sandbox.Inventory.Give(character, item, { equip = true })
 
 				if (is_weapon) then
 					-- If has previous Aim Mode, sets it again so the Character keeps aiming

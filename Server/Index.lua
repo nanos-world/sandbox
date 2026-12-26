@@ -29,6 +29,7 @@ Package.Subscribe("Load", function()
 end)
 
 Package.Require("SpawnLimits.lua")
+Package.Require("Inventory.lua")
 Package.Require("Players.lua")
 Package.Require("Commands.lua")
 Package.Require("Reset.lua")

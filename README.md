@@ -22,9 +22,9 @@ The official nanos world Sandbox game-mode. Spawn props, weapons, vehicles and N
 
 This game-mode automatically loads:
 
-- [Default Weapons](https://github.com/nanos-world/nanos-world-weapons)
-- [Default Vehicles](https://github.com/nanos-world/nanos-world-vehicles)
-- [Default Characters](https://github.com/nanos-world/default-characters)
+- [Default Weapons](https://nanos-world.com/store/packages/default-weapons)
+- [Default Vehicles](https://nanos-world.com/store/packages/default-vehicles)
+- [Default Characters](https://nanos-world.com/store/packages/default-characters)
 
 Recommended map: `default-testing-map`.
 
@@ -150,10 +150,37 @@ local entity = Sandbox.ContextMenu.selected_entity
 Events.CallRemote("AddNotification", player, Reliability.Reliable, NotificationType.Info, "my_id", "Hello there!", 5, 0, true)
 ```
 
+### Replacing the inventory
+
+By default players only have the item in their hands, and getting another one from the Spawn Menu destroys it. To use your own inventory, replace the `Sandbox.Inventory` table with one that has these functions:
+
+| Function | Description |
+|---|---|
+| `Give(character, item, options?)` | Gives an item to the Character, `{ equip = true }` to hold it right away |
+| `Remove(character, item)` | Removes an item from the Character and drops it |
+| `GetItems(character)` | Returns the list of items of the Character, including the one in the hands |
+
+```lua
+-- Server side
+local function OverrideSandboxInventory()
+	if (Sandbox) then Sandbox.Inventory = MyInventory end
+end
+
+Package.Subscribe("Load", OverrideSandboxInventory)
+
+-- Overrides it again if Sandbox is reloaded
+Server.Subscribe("PackageLoad", function(package_name)
+	if (package_name == "sandbox") then OverrideSandboxInventory() end
+end)
+```
+
+Store the original table before replacing it, and put it back in the `Unload` event of your package.
+
 
 ## Example packages that work with Sandbox
 
-- [TS Fireworks](https://github.com/gtnardy/nanos-world-ts-fireworks): adds a Firework Gun to the Tools tab
+- [TS Fireworks](https://nanos-world.com/store/packages/ts-fireworks): adds a Firework Gun to the Tools tab
+- [Default Inventory](https://nanos-world.com/store/packages/default-inventory): keeps every weapon and tool you pick up, to switch with the number keys or the mouse wheel
 
 
 ## Documentation
