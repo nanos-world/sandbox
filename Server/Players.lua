@@ -67,7 +67,7 @@ function SpawnPlayerCharacter(player)
 	-- TODO cache classes?
 	local character_classes = {}
 	for k, class in pairs(Character.GetInheritedClasses(true)) do
-		if (class ~= BaseDefaultCharacter and class ~= BaseDefaultCharacterSimple) then
+		if (class ~= BaseDefaultCharacter and class ~= BaseDefaultCharacterSimple and not class.is_npc) then
 			table.insert(character_classes, class)
 		end
 	end

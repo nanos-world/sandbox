@@ -102,6 +102,8 @@ end
 
 Load your package together with Sandbox and it will be there.
 
+Sandbox spawns each player with a random class inheriting from `Character`. If yours is only for NPCs, set `is_npc = true` in its fields and no player will get it.
+
 
 ## Adding Context Menu options to your entities
 
