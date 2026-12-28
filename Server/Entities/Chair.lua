@@ -14,7 +14,10 @@ function Chair:Constructor(location, rotation, tab, id, player, style)
 	style = GetChairStyle(style) or CHAIR_STYLES[1]
 
 	-- Grab stays enabled so interact reaches it, OnInteract returns false so it sits instead of picking up
-	self.Super:Constructor(location or Vector(), (rotation or Rotator()) + Rotator(0, 180 - style.front, 0), style.mesh, CollisionType.Auto, true, GrabMode.Enabled, CCDMode.Auto, SpawnMode.Manual)
+	self.Super:Constructor(location or Vector(), (rotation or Rotator()) + Rotator(0, 180 - style.front, 0), style.mesh, {
+		grab_mode = GrabMode.Enabled,
+		spawn_mode = SpawnMode.Manual,
+	})
 	self:FinishSpawn()
 
 	-- Seat index -> the character on it
@@ -81,7 +84,9 @@ function Chair:Sit(character)
 	if (view_mode == ViewMode.FPS) then character:SetViewMode(ViewMode.TPS1) end
 	if (character.SetWeaponAimMode) then character:SetWeaponAimMode(AimMode.None) end
 
-	character:AttachTo(self, AttachmentRule.SnapToTarget, "", 0)
+	character:AttachTo(self, AttachmentRule.SnapToTarget, "", {
+		lifespan_when_detached = 0,
+	})
 	character:SetRelativeLocation(seat.offset)
 	character:SetRelativeRotation(Rotator(0, seat.yaw, 0))
 

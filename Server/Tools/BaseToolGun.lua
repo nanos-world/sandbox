@@ -15,7 +15,9 @@ end
 
 
 function ToolGun:Constructor(location, rotation, color, mesh)
-	self.Super:Constructor(location, rotation, mesh or "nanos-world::SK_ToolGun", CollisionType.Auto, true, SpawnMode.Manual)
+	self.Super:Constructor(location, rotation, mesh or "nanos-world::SK_ToolGun", {
+		spawn_mode = SpawnMode.Manual,
+	})
 
 	self:SetAmmoSettings(10000000, 0)
 	self:SetDamage(0)
@@ -41,8 +43,15 @@ function ToolGun:Constructor(location, rotation, color, mesh)
 
 	-- ToolGun label, shown on the Tool Gun screen (tools with their own mesh have no screen, so no label)
 	if (not mesh) then
-		self.text_render = TextRender(location, Rotator(), self:GetName(), 1.4, color, TextRenderRenderingType.Unlit, TextRenderHorizontalAlignment.Center, TextRenderVerticalAlignment.Center, "nanos-world::Font_BoldPixels_DistanceField")
-		self.text_render:AttachTo(self, AttachmentRule.SnapToTarget, "screen", 0)
+		self.text_render = TextRender(location, Rotator(), self:GetName(), {
+			word_size = 1.4,
+			color = color,
+			rendering_type = TextRenderRenderingType.Unlit,
+			font_asset = "nanos-world::Font_BoldPixels_DistanceField",
+		})
+		self.text_render:AttachTo(self, AttachmentRule.SnapToTarget, "screen", {
+			lifespan_when_detached = 0,
+		})
 		-- Faces the player, matching the 20 degrees the screen is tipped up
 		self.text_render:SetRelativeRotation(Rotator(20, 180, 0))
 		self.text_render:SetRenderCullDistance(1000)

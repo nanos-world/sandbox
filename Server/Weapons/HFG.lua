@@ -1,7 +1,9 @@
 HFG = Weapon.Inherit("HFG")
 
 function HFG:Constructor(location, rotation)
-	self.Super:Constructor(location or Vector(), rotation or Rotator(), "nanos-world::SK_HFG", CollisionType.Auto, true, SpawnMode.AfterConstructor)
+	self.Super:Constructor(location or Vector(), rotation or Rotator(), "nanos-world::SK_HFG", {
+		spawn_mode = SpawnMode.AfterConstructor,
+	})
 
 	self:SetAmmoSettings(1024, 0)
 	self:SetDamage(0)
@@ -26,11 +28,15 @@ function HFG:OnFire(character)
 	local forward_vector = control_rotation:GetForwardVector()
 	local spawn_location = self:GetLocation() + Vector(0, 0, 25) + forward_vector * 85
 
-	local grenade = Grenade(spawn_location, Rotator(), "nanos-world::SM_Grenade_G67", "nanos-world::P_Explosion_Dirt", "nanos-world::A_Explosion_Large")
+	local grenade = Grenade(spawn_location, Rotator(), nil, {
+		explosion_particles = "nanos-world::P_Explosion_Dirt",
+	})
 	grenade:SetScale(Vector(3, 3, 3))
 	grenade:SetPickable(false)
 
-	local trail_particle = Particle(spawn_location, Rotator(), "nanos-world::P_Ribbon", false, true)
+	local trail_particle = Particle(spawn_location, Rotator(), "nanos-world::P_Ribbon", {
+		auto_destroy = false,
+	})
 	trail_particle:SetParameterColor("Color", Color.RandomPalette())
 	trail_particle:SetParameterFloat("LifeTime", 1)
 	trail_particle:SetParameterFloat("SpawnRate", 30)

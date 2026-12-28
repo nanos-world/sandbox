@@ -8,7 +8,10 @@ ConfigureSpawnLimits("Lamp", "Lamps", Lamp.GetCount, "max_lamps")
 function Lamp:Constructor(location, rotation, tab, id, player, type_id, color)
 	local lamp_type = GetLampType(type_id) or LAMP_TYPES[1]
 
-	self.Super:Constructor(location or Vector(), rotation or Rotator(), lamp_type.mesh, CollisionType.Auto, true, GrabMode.Enabled, CCDMode.Auto, SpawnMode.Manual)
+	self.Super:Constructor(location or Vector(), rotation or Rotator(), lamp_type.mesh, {
+		grab_mode = GrabMode.Enabled,
+		spawn_mode = SpawnMode.Manual,
+	})
 	self:FinishSpawn()
 
 	self.color = color or LAMP_COLOR
@@ -32,10 +35,23 @@ function Lamp:SetType(player, type_id)
 	if (self.light and self.light:IsValid()) then self.light:Destroy() end
 
 	local config = lamp_type.light
-	self.light = Light(Vector(), Rotator(), self.color, config.type, config.intensity, config.radius, config.cone or 44, config.inner_cone or 0, LAMP_DRAW_DISTANCE, true, true, self.is_on, config.source_radius or 2, SpawnMode.Manual)
+	self.light = Light(Vector(), Rotator(), {
+		color = self.color,
+		light_type = config.type,
+		intensity = config.intensity,
+		attenuation_radius = config.radius,
+		cone_angle = config.cone or 44,
+		inner_cone_angle_percent = config.inner_cone or 0,
+		max_draw_distance = LAMP_DRAW_DISTANCE,
+		visible = self.is_on,
+		source_radius = config.source_radius or 2,
+		spawn_mode = SpawnMode.Manual,
+	})
 	self.light:FinishSpawn()
 
-	self.light:AttachTo(self, AttachmentRule.SnapToTarget, "", 0)
+	self.light:AttachTo(self, AttachmentRule.SnapToTarget, "", {
+		lifespan_when_detached = 0,
+	})
 	self.light:SetRelativeLocation(config.offset)
 	self.light:SetRelativeRotation(config.rotation or Rotator())
 
@@ -71,7 +87,16 @@ function Lamp:Hang(attach_to_entity, relative_location, cable_length)
 	local cable = Cable(self:GetLocation())
 
 	cable_length = cable_length or 100
-	cable:SetLinearLimits(ConstraintMotion.Limited, ConstraintMotion.Limited, ConstraintMotion.Limited, cable_length, 0, true, 10000, 100)
+	cable:SetLinearLimits({
+		x_motion = ConstraintMotion.Limited,
+		y_motion = ConstraintMotion.Limited,
+		z_motion = ConstraintMotion.Limited,
+		limit = cable_length,
+		restitution = 0,
+		use_soft_constraint = true,
+		stiffness = 10000,
+		damping = 100,
+	})
 	cable:SetRenderingSettings(3, 4, 1)
 	cable:SetCableSettings(cable_length / 4, 10, 2)
 

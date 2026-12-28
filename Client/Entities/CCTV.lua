@@ -59,8 +59,13 @@ function CCTV:InitializeCapture(camera)
 	if (not camera or not camera:IsValid()) then return end
 
 	-- 30 captures per second, at the monitor's 16:9
-	self.scene_capture = SceneCapture(camera:GetLocation(), Rotator(), 640, 360, 0.033)
-	self.scene_capture:AttachTo(camera, AttachmentRule.SnapToTarget, "", 0)
+	self.scene_capture = SceneCapture(camera:GetLocation(), Rotator(), {
+		width = 640,
+		height = 360,
+	})
+	self.scene_capture:AttachTo(camera, AttachmentRule.SnapToTarget, "", {
+		lifespan_when_detached = 0,
+	})
 	self:PlaceCapture()
 
 	self:ShowCapture()

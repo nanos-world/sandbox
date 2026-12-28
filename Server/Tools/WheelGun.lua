@@ -34,16 +34,22 @@ function WheelGun:OnSpawnWheel(player, hit_location, relative_location, relative
 
 	local wheel = Wheel(wheel_location, wheel_rotation_quaternion:Rotator(), configs.asset, configs.force * 1000, configs.start_activated, configs.is_reversed, scale, wheel_config)
 
-	local cable = Cable(wheel_location, false)
+	local cable = Cable(wheel_location, {
+		enable_visuals = false,
+	})
 
 	-- Disables collisions between ends
 	cable:SetPhysicsConstraintSettings(true)
 
 	-- Note: linear limits only works in the rotation of the entity
-	-- cable:SetLinearLimits(ConstraintMotion.Locked, ConstraintMotion.Limited, ConstraintMotion.Locked, 10 * scale)
-	-- cable:SetLinearMotorPositionSettings(false, true, false, 1000)
+	-- cable:SetLinearLimits({ x_motion = ConstraintMotion.Locked, y_motion = ConstraintMotion.Limited, z_motion = ConstraintMotion.Locked, limit = 10 * scale })
+	-- cable:SetLinearMotorPositionSettings({ enable_drive_x = false, enable_drive_y = true, enable_drive_z = false, strength = 1000 })
 
-	cable:SetAngularLimits(ConstraintMotion.Locked, ConstraintMotion.Locked, ConstraintMotion.Free)
+	cable:SetAngularLimits({
+		swing_1_motion = ConstraintMotion.Locked,
+		swing_2_motion = ConstraintMotion.Locked,
+		twist_motion = ConstraintMotion.Free,
+	})
 
 	cable:AttachStartTo(wheel)
 

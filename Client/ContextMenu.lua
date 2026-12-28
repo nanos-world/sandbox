@@ -214,7 +214,12 @@ function ContextMenu.HoverEntity(entity)
 			ContextMenu.hovering_text_render:SetText(text_render_text)
 			ContextMenu.hovering_text_render:SetVisibility(true)
 		else
-			ContextMenu.hovering_text_render = TextRender(entity:GetLocation(), Rotator(), text_render_text, 30, Color.GREEN, TextRenderRenderingType.UnlitCameraAlignedDepth, TextRenderHorizontalAlignment.Center, TextRenderVerticalAlignment.Center, "nanos-world::Font_LondrinaSolid_DistanceField")
+			ContextMenu.hovering_text_render = TextRender(entity:GetLocation(), Rotator(), text_render_text, {
+				word_size = 30,
+				color = Color.GREEN,
+				rendering_type = TextRenderRenderingType.UnlitCameraAlignedDepth,
+				font_asset = "nanos-world::Font_LondrinaSolid_DistanceField",
+			})
 		end
 
 		local spawned_by = entity:GetValue("SpawnedBy")

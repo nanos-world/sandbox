@@ -37,8 +37,8 @@ function Balloon:OnDestroy()
 
 	local balloon_location = self:GetLocation()
 
-	Sound(balloon_location, "nanos-world::A_Balloon_Pop", false, true, SoundType.SFX, 1, 1)
-	Particle(balloon_location + Vector(0, 0, 30), Rotator(), "nanos-world::P_OmnidirectionalBurst", true, true):SetParameterColor("Color", self:GetMaterialColorParameter("Tint"))
+	Sound(balloon_location, "nanos-world::A_Balloon_Pop")
+	Particle(balloon_location + Vector(0, 0, 30), Rotator(), "nanos-world::P_OmnidirectionalBurst"):SetParameterColor("Color", self:GetMaterialColorParameter("Tint"))
 end
 
 Balloon.Subscribe("Destroy", Balloon.OnDestroy)

@@ -46,7 +46,10 @@ function ToolGunDoubleTarget:OnLocalPlayerFire(shooter)
 			ToolGunDoubleTarget.ResetFirstTarget()
 
 			-- Spawns a "positive" sound for finishing
-			Sound(trace_result.Location, "nanos-world::A_VR_Confirm", false, true, SoundType.SFX, 0.15, 0.85)
+			Sound(trace_result.Location, "nanos-world::A_VR_Confirm", {
+				volume = 0.15,
+				pitch = 0.85,
+			})
 			return
 
 		-- If is not yet targeting the first, it must be an actor (has GetLocation), and not local spawned
@@ -60,7 +63,10 @@ function ToolGunDoubleTarget:OnLocalPlayerFire(shooter)
 			ToolGunDoubleTarget.targeting_first_to:SetHighlightEnabled(true, 0)
 
 			-- Spawns a "positive" sound for targeting first
-			Sound(trace_result.Location, "nanos-world::A_VR_Click_03", false, true, SoundType.SFX, 0.15, 0.85)
+			Sound(trace_result.Location, "nanos-world::A_VR_Click_03", {
+				volume = 0.15,
+				pitch = 0.85,
+			})
 			return
 		end
 	end

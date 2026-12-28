@@ -101,7 +101,12 @@ function ToolGun.ToggleDrawDebugPreviewMesh(enable, default_location, default_ro
 	if (enable) then
 		-- Spawns the mesh if didn't exist
 		if (not ToolGun.preview_mesh_prop or not ToolGun.preview_mesh_prop:IsValid()) then
-			ToolGun.preview_mesh_prop = Prop(default_location, default_rotation, ToolGun.draw_debug_toolgun.debug_trace.preview_mesh, CollisionType.NoCollision, false, GrabMode.Disabled, CCDMode.Disabled)
+			ToolGun.preview_mesh_prop = Prop(default_location, default_rotation, ToolGun.draw_debug_toolgun.debug_trace.preview_mesh, {
+				collision_type = CollisionType.NoCollision,
+				gravity_enabled = false,
+				grab_mode = GrabMode.Disabled,
+				ccd_mode = CCDMode.Disabled,
+			})
 
 			ToolGun.preview_mesh_prop:SetScale(ToolGun.draw_debug_toolgun.debug_trace.preview_mesh_scale)
 			ToolGun.preview_mesh_prop:SetMaterial("nanos-world::M_Default_Translucent_Lit")

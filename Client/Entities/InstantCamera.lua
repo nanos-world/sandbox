@@ -37,21 +37,46 @@ InstantCamera.input_bindings = {
 function InstantCamera:OnSpawn()
 	local location = self:GetLocation()
 
-	self.scene_capture = SceneCapture(location, Rotator(), InstantCamera.resolution, InstantCamera.resolution, -1, 5000, 50, false)
-	self.scene_capture:AttachTo(self, AttachmentRule.SnapToTarget, "", 0)
+	self.scene_capture = SceneCapture(location, Rotator(), {
+		width = InstantCamera.resolution,
+		height = InstantCamera.resolution,
+		render_rate = -1,
+		fov_angle = 50,
+		enable_distance_optimization = false,
+	})
+	self.scene_capture:AttachTo(self, AttachmentRule.SnapToTarget, "", {
+		lifespan_when_detached = 0,
+	})
 
 	-- Just in front of the lens
 	self.scene_capture:SetRelativeLocation(Vector(0, 8.5, 6.6))
 	self.scene_capture:SetRelativeRotation(Rotator(0, 90, 0))
 
 	-- On the flash window
-	self.light = Light(location, Rotator(), Color.WHITE, LightType.Spot, 50, 1000, 50, 0, 5000, true, false, false)
-	self.light:AttachTo(self, AttachmentRule.SnapToTarget, "", 0)
+	self.light = Light(location, Rotator(), {
+		light_type = LightType.Spot,
+		intensity = 50,
+		attenuation_radius = 1000,
+		cone_angle = 50,
+		max_draw_distance = 5000,
+		cast_shadows = false,
+		visible = false,
+	})
+	self.light:AttachTo(self, AttachmentRule.SnapToTarget, "", {
+		lifespan_when_detached = 0,
+	})
 	self.light:SetRelativeLocation(Vector(-3.6, 4, 12.6))
 	self.light:SetRelativeRotation(Rotator(0, 90, 0))
 
-	self.sound = Sound(self:GetLocation(), "package://sandbox/Client/Media/Entities/CameraClick.ogg", false, false, SoundType.SFX, 1, 1, 400, 3600, AttenuationFunction.Logarithmic, false, SoundLoopMode.Never, false)
-	self.sound:AttachTo(self, AttachmentRule.SnapToTarget, "", 0)
+	self.sound = Sound(self:GetLocation(), "package://sandbox/Client/Media/Entities/CameraClick.ogg", {
+		auto_destroy = false,
+		attenuation_function = AttenuationFunction.Logarithmic,
+		loop_mode = SoundLoopMode.Never,
+		auto_play = false,
+	})
+	self.sound:AttachTo(self, AttachmentRule.SnapToTarget, "", {
+		lifespan_when_detached = 0,
+	})
 
 	self.last_photo_time = 0
 end

@@ -22,7 +22,11 @@ function BallSocketGun:OnBallSocketAttach(player, targeting_first_to, targeting_
 	local cable = CableUtils.SpawnCableAttached(targeting_first_to, targeting_first_relative_location, targeting_second_to, targeting_second_location, true,
 		function(cable, distance)
 			-- Configures the Cable Physics Limits to be rigid
-			cable:SetLinearLimits(ConstraintMotion.Locked, ConstraintMotion.Locked, ConstraintMotion.Locked)
+			cable:SetLinearLimits({
+				x_motion = ConstraintMotion.Locked,
+				y_motion = ConstraintMotion.Locked,
+				z_motion = ConstraintMotion.Locked,
+			})
 
 			-- Sets cable rendering settings (width = 5, sides = 4)
 			cable:SetRenderingSettings(5, 4, 1)

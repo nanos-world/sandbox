@@ -9,15 +9,24 @@ ConfigureSpawnLimits("Ball", "Balls", Ball.GetCount, "max_balls")
 function Ball:Constructor(location, rotation, tab, id, player, style)
 	style = GetBallStyle(style) or BALL_STYLES[1]
 
-	self.Super:Constructor((location or Vector()) + Vector(0, 0, BALL_RADIUS * style.scale + 1), rotation or Rotator(), "nanos-world::SM_PG_Ball", CollisionType.IgnoreOnlyPawn, true, GrabMode.Auto, CCDMode.Enabled, SpawnMode.Manual)
+	self.Super:Constructor((location or Vector()) + Vector(0, 0, BALL_RADIUS * style.scale + 1), rotation or Rotator(), "nanos-world::SM_PG_Ball", {
+		collision_type = CollisionType.IgnoreOnlyPawn,
+		ccd_mode = CCDMode.Enabled,
+		spawn_mode = SpawnMode.Manual,
+	})
 	self:FinishSpawn()
 
 	self.last_kick = 0
 	self.kick_enabled = true
 
 	-- A pawn coming within reach kicks it (a sphere, so the ball rolling does not turn it)
-	self.trigger = Trigger(self:GetLocation(), Rotator(), Vector(BALL_KICK_RADIUS), TriggerType.Sphere, false, Color.GREEN, { "Character", "CharacterSimple", "VehicleWheeled" })
-	self.trigger:AttachTo(self, AttachmentRule.SnapToTarget, "", 0)
+	self.trigger = Trigger(self:GetLocation(), Rotator(), Vector(BALL_KICK_RADIUS), {
+		color = Color.GREEN,
+		overlap_only_classes = { "Character", "CharacterSimple", "VehicleWheeled" },
+	})
+	self.trigger:AttachTo(self, AttachmentRule.SnapToTarget, "", {
+		lifespan_when_detached = 0,
+	})
 	self.trigger:Subscribe("BeginOverlap", function(_, pawn)
 		if (not (pawn.IsDead and pawn:IsDead())) then self:Kick(pawn) end
 	end)

@@ -107,8 +107,20 @@ function Jukebox:UpdateSound(restart)
 	if (not is_playing or not song) then return end
 
 	local loop_mode = self:GetValue("Shuffle") and SoundLoopMode.Never or SoundLoopMode.Forever
-	self.sound = Sound(self:GetLocation(), song, false, false, SoundType.Music, volume, 1, JUKEBOX_INNER_RADIUS, distance, AttenuationFunction.NaturalSound, true, loop_mode, false)
-	self.sound:AttachTo(self, AttachmentRule.SnapToTarget, "", 0)
+	self.sound = Sound(self:GetLocation(), song, {
+		auto_destroy = false,
+		sound_type = SoundType.Music,
+		volume = volume,
+		inner_radius = JUKEBOX_INNER_RADIUS,
+		falloff_distance = distance,
+		attenuation_function = AttenuationFunction.NaturalSound,
+		keep_playing_when_silent = true,
+		loop_mode = loop_mode,
+		auto_play = false,
+	})
+	self.sound:AttachTo(self, AttachmentRule.SnapToTarget, "", {
+		lifespan_when_detached = 0,
+	})
 
 	-- Seek after the file is ready so the offset includes the time spent loading
 	local function play_loaded(sound, success)

@@ -55,8 +55,12 @@ function InflameProp(prop, instigator)
 
 	Events.BroadcastRemote("SpawnSoundAttached", Reliability.Reliable, prop, gas_leak_sounds[math.random(#gas_leak_sounds)], false, false, 0.5, math.random(9, 11) / 10)
 
-	local particle = Particle(prop:GetLocation(), Rotator(), "nanos-world::P_LeadersRing", false, true)
-	particle:AttachTo(prop, AttachmentRule.SnapToTarget, "", 0.05)
+	local particle = Particle(prop:GetLocation(), Rotator(), "nanos-world::P_LeadersRing", {
+		auto_destroy = false,
+	})
+	particle:AttachTo(prop, AttachmentRule.SnapToTarget, "", {
+		lifespan_when_detached = 0.05,
+	})
 	particle:SetRelativeLocation(breakable_data.explosive.inflammable.relative_particle or Vector())
 	particle:SetRelativeRotation(Rotator(90, 0, 0))
 	particle:SetScale(Vector(0.25))
@@ -117,16 +121,19 @@ end
 -- instigator (optional) is the Player who owns the explosion, without one it damages everyone
 function ExplodeProp(location, explosive_data, scale, instigator)
 	-- Spawns a Grenade to explode it immediately
-	local grenade = Grenade(location, Rotator(), "nanos-world::SM_None", "nanos-world::P_Grenade_Special", "nanos-world::A_Explosion_Large", CollisionType.StaticOnly, false)
+	local grenade = Grenade(location, Rotator(), "nanos-world::SM_None", {
+		collision_type = CollisionType.StaticOnly,
+		gravity_enabled = false,
+	})
 
 	-- Configures the Damage
-	grenade:SetDamage(
-		(explosive_data.base_damage or 50) * (scale or 1),
-		explosive_data.minimum_damage or 0,
-		(explosive_data.damage_inner_radius or 200) * (scale or 1),
-		(explosive_data.damage_outer_radius or 1000) * (scale or 1),
-		explosive_data.damage_falloff or 1
-	)
+	grenade:SetDamage({
+		base_damage = (explosive_data.base_damage or 50) * (scale or 1),
+		minimum_damage = explosive_data.minimum_damage or 0,
+		damage_inner_radius = (explosive_data.damage_inner_radius or 200) * (scale or 1),
+		damage_outer_radius = (explosive_data.damage_outer_radius or 1000) * (scale or 1),
+		damage_falloff = explosive_data.damage_falloff or 1,
+	})
 
 	-- Explodes it! (an inflammable one burns for seconds first, so the instigator may have left by now)
 	grenade:Explode((instigator and instigator:IsValid()) and instigator or nil)

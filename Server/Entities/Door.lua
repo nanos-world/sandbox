@@ -13,14 +13,22 @@ function Door:Constructor(location, rotation, tab, id, player, style)
 	style = GetDoorStyle(style) or DOOR_STYLES[1]
 
 	-- Only the leaf is pressed (interact), the frame is not
-	self.Super:Constructor(location or Vector(), (rotation or Rotator()) + Rotator(0, 90, 0), style.frame, CollisionType.Auto, false, GrabMode.Disabled, CCDMode.Auto, SpawnMode.Manual)
+	self.Super:Constructor(location or Vector(), (rotation or Rotator()) + Rotator(0, 90, 0), style.frame, {
+		gravity_enabled = false,
+		grab_mode = GrabMode.Disabled,
+		spawn_mode = SpawnMode.Manual,
+	})
 	self:FinishSpawn()
 
 	self:SetPhysicsDamping(1000, 1000)
 	self:SetImpulseOnDamage(false)
 
 	-- Rides on the frame, only the swing animation moves it; it blocks characters like the frame does
-	self.leaf = Prop(self:GetLocation(), self:GetRotation(), style.leaf, CollisionType.Normal, false, GrabMode.Enabled)
+	self.leaf = Prop(self:GetLocation(), self:GetRotation(), style.leaf, {
+		collision_type = CollisionType.Normal,
+		gravity_enabled = false,
+		grab_mode = GrabMode.Enabled,
+	})
 	-- Selecting, grabbing or targeting the leaf with a tool acts on the door (see GetOwnerEntity)
 	self.leaf:SetValue("OwnerEntity", self, true)
 	self.leaf:SetImpulseOnDamage(false)
@@ -30,7 +38,9 @@ function Door:Constructor(location, rotation, tab, id, player, style)
 		self:Toggle(character)
 		return false
 	end)
-	self.leaf:AttachTo(self, AttachmentRule.SnapToTarget, "", 0)
+	self.leaf:AttachTo(self, AttachmentRule.SnapToTarget, "", {
+		lifespan_when_detached = 0,
+	})
 	self.leaf:SetRelativeLocation(DOOR_HINGE)
 	self.leaf:SetRelativeRotation(Rotator())
 

@@ -36,7 +36,13 @@ Events.SubscribeRemote("MakeObjectUseless", function(entity, website)
 	end
 
 	-- Spawns the WebUI
-	local website_webui = WebUI("useless-object", website, WidgetVisibility.Hidden, false, false, 500, 500)
+	local website_webui = WebUI("useless-object", website, {
+		visibility = WidgetVisibility.Hidden,
+		is_transparent = false,
+		auto_resize = false,
+		width = 500,
+		height = 500,
+	})
 
 	-- Sets the new WebUI as the Material
 	entity:SetMaterialFromWebUI(website_webui)

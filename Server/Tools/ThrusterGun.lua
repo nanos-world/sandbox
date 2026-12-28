@@ -22,7 +22,9 @@ function ThrusterGun:OnSpawnThruster(player, hit_location, relative_location, re
 	local thruster = Thruster(hit_location, rotation, configs.particle_asset, configs.sound_asset, configs.force * 1000, configs.active)
 
 	-- Gets the relative location rotated to attach to the exact point the player aimed
-	thruster:AttachTo(entity, AttachmentRule.SnapToTarget, "", 1)
+	thruster:AttachTo(entity, AttachmentRule.SnapToTarget, "", {
+		lifespan_when_detached = 1,
+	})
 	thruster:SetRelativeLocation(relative_location)
 	thruster:SetRelativeRotation(relative_rotation + Rotator(180, 0, 0))
 

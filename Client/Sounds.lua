@@ -1,13 +1,38 @@
 -- Cached sounds and sounds spawned on request of the server
 
 -- Hit Taken Feedback Sound Cached
-SoundHitTakenFeedback = Sound(Vector(), "nanos-world::A_HitTaken_Feedback", true, false, SoundType.SFX, 1, 1, 400, 3600, 0, false, 0, false)
+SoundHitTakenFeedback = Sound("nanos-world::A_HitTaken_Feedback", {
+	auto_destroy = false,
+	auto_play = false,
+})
 
 Events.SubscribeRemote("SpawnSound", function(location, sound_asset, is_2D, volume, pitch)
-	Sound(location, sound_asset, is_2D, true, SoundType.SFX, volume or 1, pitch or 1)
+	local options = {
+		volume = volume or 1,
+		pitch = pitch or 1,
+	}
+
+	if (is_2D) then
+		Sound(sound_asset, options)
+	else
+		Sound(location, sound_asset, options)
+	end
 end)
 
 Events.SubscribeRemote("SpawnSoundAttached", function(object, sound_asset, is_2D, auto_destroy, volume, pitch)
-	local sound = Sound(object:GetLocation(), sound_asset, is_2D, auto_destroy ~= false, SoundType.SFX, volume or 1, pitch or 1)
-	sound:AttachTo(object, AttachmentRule.SnapToTarget, "", 0)
+	local options = {
+		auto_destroy = auto_destroy ~= false,
+		volume = volume or 1,
+		pitch = pitch or 1,
+	}
+
+	local sound
+	if (is_2D) then
+		sound = Sound(sound_asset, options)
+	else
+		sound = Sound(object:GetLocation(), sound_asset, options)
+	end
+	sound:AttachTo(object, AttachmentRule.SnapToTarget, "", {
+		lifespan_when_detached = 0,
+	})
 end)

@@ -41,7 +41,9 @@ local function UpdateSittingAnimation(character, animation)
 	if (character.sitting_animation) then character:StopAnimation(character.sitting_animation) end
 	character.sitting_animation = animation
 
-	if (animation) then character:PlayAnimation(animation, AnimationSlotType.FullBody, true) end
+	if (animation) then character:PlayAnimation(animation, AnimationSlotType.FullBody, {
+		loop_indefinitely = true,
+	}) end
 end
 
 Character.Subscribe("ValueChange", function(character, key, value)

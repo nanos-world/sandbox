@@ -117,16 +117,26 @@ function TV:SetWebsite(url)
 	end
 
 	-- Spawns the WebUI
-	local webui = WebUI("TV", url, WidgetVisibility.Hidden, false, false, 1120, 630)
+	local webui = WebUI("TV", url, {
+		visibility = WidgetVisibility.Hidden,
+		is_transparent = false,
+		auto_resize = false,
+		width = 1120,
+		height = 630,
+	})
 
 	-- Spawns the Sound from the WebUI and attaches to the TV prop
 	local soundbox_01 = self:GetValue("SoundBox_01")
 	local sound_01 = webui:SpawnSound(self:GetLocation(), false, 1, 100, 3600, AttenuationFunction.NaturalSound)
-	sound_01:AttachTo(soundbox_01, AttachmentRule.SnapToTarget, "", 0)
+	sound_01:AttachTo(soundbox_01, AttachmentRule.SnapToTarget, "", {
+		lifespan_when_detached = 0,
+	})
 
 	local soundbox_02 = self:GetValue("SoundBox_02")
 	local sound_02 = webui:SpawnSound(self:GetLocation(), false, 1, 100, 3600, AttenuationFunction.NaturalSound)
-	sound_02:AttachTo(soundbox_02, AttachmentRule.SnapToTarget, "", 0)
+	sound_02:AttachTo(soundbox_02, AttachmentRule.SnapToTarget, "", {
+		lifespan_when_detached = 0,
+	})
 
 	-- Sets the new WebUI as the Material
 	self:SetWebUIMaterial(webui)
@@ -166,8 +176,15 @@ function TV:SetNoSignal()
 	if (not existing_white_noise_01 or not existing_white_noise_01:IsValid()) then
 		local soundbox_01 = self:GetValue("SoundBox_01")
 		if (soundbox_01 and soundbox_01:IsValid()) then
-			local white_noise_01 = Sound(Vector(), "nanos-world::A_WhiteNoise", false, false, SoundType.SFX, 0.05, 1.5, 400, 3600, AttenuationFunction.NaturalSound)
-			white_noise_01:AttachTo(soundbox_01, AttachmentRule.SnapToTarget, "", 0)
+			local white_noise_01 = Sound(Vector(), "nanos-world::A_WhiteNoise", {
+				auto_destroy = false,
+				volume = 0.05,
+				pitch = 1.5,
+				attenuation_function = AttenuationFunction.NaturalSound,
+			})
+			white_noise_01:AttachTo(soundbox_01, AttachmentRule.SnapToTarget, "", {
+				lifespan_when_detached = 0,
+			})
 			self:SetValue("WhiteNoise_01", white_noise_01)
 		end
 	end
@@ -176,8 +193,15 @@ function TV:SetNoSignal()
 	if (not existing_white_noise_02 or not existing_white_noise_02:IsValid()) then
 		local soundbox_02 = self:GetValue("SoundBox_02")
 		if (soundbox_02 and soundbox_02:IsValid()) then
-			local white_noise_02 = Sound(Vector(), "nanos-world::A_WhiteNoise", false, false, SoundType.SFX, 0.05, 1.5, 400, 3600, AttenuationFunction.NaturalSound)
-			white_noise_02:AttachTo(soundbox_02, AttachmentRule.SnapToTarget, "", 0)
+			local white_noise_02 = Sound(Vector(), "nanos-world::A_WhiteNoise", {
+				auto_destroy = false,
+				volume = 0.05,
+				pitch = 1.5,
+				attenuation_function = AttenuationFunction.NaturalSound,
+			})
+			white_noise_02:AttachTo(soundbox_02, AttachmentRule.SnapToTarget, "", {
+				lifespan_when_detached = 0,
+			})
 			self:SetValue("WhiteNoise_02", white_noise_02)
 		end
 	end

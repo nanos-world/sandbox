@@ -6,7 +6,10 @@ ConfigureSpawnLimits("Jukebox", "Jukeboxes", Jukebox.GetCount, "max_jukeboxes")
 -- With shuffle on, the server moves to a random song of the playlist when the current one ends (by its duration in JUKEBOX_SONGS)
 -- song can also be a playlist id, to start on a random song of it
 function Jukebox:Constructor(location, rotation, song, is_playing, volume, distance, shuffle)
-	self.Super:Constructor(location or Vector(), rotation or Rotator(), "nanos-world::SM_Gramophone", CollisionType.Auto, true, GrabMode.Enabled, CCDMode.Auto, SpawnMode.Manual)
+	self.Super:Constructor(location or Vector(), rotation or Rotator(), "nanos-world::SM_Gramophone", {
+		grab_mode = GrabMode.Enabled,
+		spawn_mode = SpawnMode.Manual,
+	})
 
 	-- The Spawn Menu calls it with (location, rotation, tab, id, player), so anything that is not a known song or playlist, a boolean or a number falls back to the defaults
 	local playlist = Jukebox.FindPlaylist(song) or Jukebox.FindPlaylistOf(song) or JUKEBOX_PLAYLISTS[1]

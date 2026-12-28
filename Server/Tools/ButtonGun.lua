@@ -16,7 +16,9 @@ function ButtonGun:OnSpawnButton(player, hit_location, relative_location, relati
 
 	-- Gets the relative location rotated to attach to the exact point the player aimed
 	if (entity and entity:IsValid()) then
-		Button:AttachTo(entity, AttachmentRule.SnapToTarget, "", 0)
+		Button:AttachTo(entity, AttachmentRule.SnapToTarget, "", {
+			lifespan_when_detached = 0,
+		})
 		Button:SetRelativeLocation(relative_location)
 		Button:SetRelativeRotation((relative_rotation:Quaternion() * Rotator(-90, 0, 0):Quaternion()):Rotator())
 	else

@@ -98,7 +98,10 @@ end
 
 function LogicButton:PlaySound(pitch)
 	local style = GetButtonStyle(self:GetValue("Style")) or BUTTON_STYLES[1]
-	Sound(self:GetLocation(), style.sound, false, true, SoundType.SFX, 1, pitch, nil, nil, AttenuationFunction.NaturalSound)
+	Sound(self:GetLocation(), style.sound, {
+		pitch = pitch,
+		attenuation_function = AttenuationFunction.NaturalSound,
+	})
 end
 
 function LogicButton:OnSpawn()

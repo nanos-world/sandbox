@@ -26,11 +26,21 @@ function WeldGun:OnWeld(player, targeting_first_to, targeting_second_to, targeti
 	end
 
 	-- Spawns the cable (invisible)
-	local cable = Cable(welding_start_world_location, false)
+	local cable = Cable(welding_start_world_location, {
+		enable_visuals = false,
+	})
 
 	-- Configures the Cable Physics Limits to be rigid
-	cable:SetLinearLimits(ConstraintMotion.Locked, ConstraintMotion.Locked, ConstraintMotion.Locked)
-	cable:SetAngularLimits(ConstraintMotion.Locked, ConstraintMotion.Locked, ConstraintMotion.Locked)
+	cable:SetLinearLimits({
+		x_motion = ConstraintMotion.Locked,
+		y_motion = ConstraintMotion.Locked,
+		z_motion = ConstraintMotion.Locked,
+	})
+	cable:SetAngularLimits({
+		swing_1_motion = ConstraintMotion.Locked,
+		swing_2_motion = ConstraintMotion.Locked,
+		twist_motion = ConstraintMotion.Locked,
+	})
 
 	-- If there is an start object, attaches to it otherwise the cable keeps attached to the ground (at the Cable's location)
 	if (targeting_second_to) then

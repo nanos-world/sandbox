@@ -104,8 +104,16 @@ function Thruster:UpdateSoundAsset()
 	if (sound_asset == "") then return end
 
 	local is_active = self:GetValue("Active")
-	self.sound = Sound(self:GetLocation(), sound_asset, false, false, SoundType.SFX, 0.25, math.random(10) / 100 + 1, nil, nil, AttenuationFunction.NaturalSound, false, nil, is_active)
-	self.sound:AttachTo(self, AttachmentRule.SnapToTarget, "", 0)
+	self.sound = Sound(self:GetLocation(), sound_asset, {
+		auto_destroy = false,
+		volume = 0.25,
+		pitch = math.random(10) / 100 + 1,
+		attenuation_function = AttenuationFunction.NaturalSound,
+		auto_play = is_active,
+	})
+	self.sound:AttachTo(self, AttachmentRule.SnapToTarget, "", {
+		lifespan_when_detached = 0,
+	})
 end
 
 function Thruster:UpdateParticleAsset()
@@ -119,9 +127,14 @@ function Thruster:UpdateParticleAsset()
 	if (particle_asset == "") then return end
 
 	local is_active = self:GetValue("Active")
-	self.particle = Particle(self:GetLocation(), Rotator(), particle_asset, false, is_active)
+	self.particle = Particle(self:GetLocation(), Rotator(), particle_asset, {
+		auto_destroy = false,
+		auto_activate = is_active,
+	})
 	self.particle:SetScale(Vector(0.45, 0.45, 0.45))
-	self.particle:AttachTo(self, AttachmentRule.SnapToTarget, "", 0)
+	self.particle:AttachTo(self, AttachmentRule.SnapToTarget, "", {
+		lifespan_when_detached = 0,
+	})
 	self.particle:SetRelativeLocation(Vector(-30, 0, 0))
 	self.particle:SetRelativeRotation(Rotator(180, 0, 0))
 end

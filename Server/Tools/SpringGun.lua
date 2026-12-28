@@ -22,9 +22,23 @@ function SpringGun:OnSpringAttach(player, targeting_first_to, targeting_first_re
 	local cable = CableUtils.SpawnCableAttached(targeting_first_to, targeting_first_relative_location, targeting_second_to, targeting_second_location, true,
 		function(cable, distance)
 			-- Configures the Cable Physics Limits to be rigid
-			cable:SetLinearLimits(ConstraintMotion.Limited, ConstraintMotion.Locked, ConstraintMotion.Locked, distance / 2)
-			cable:SetAngularLimits(ConstraintMotion.Free, ConstraintMotion.Free, ConstraintMotion.Free)
-			cable:SetLinearMotorPositionSettings(true, false, false, configs.linear_strength)
+			cable:SetLinearLimits({
+				x_motion = ConstraintMotion.Limited,
+				y_motion = ConstraintMotion.Locked,
+				z_motion = ConstraintMotion.Locked,
+				limit = distance / 2,
+			})
+			cable:SetAngularLimits({
+				swing_1_motion = ConstraintMotion.Free,
+				swing_2_motion = ConstraintMotion.Free,
+				twist_motion = ConstraintMotion.Free,
+			})
+			cable:SetLinearMotorPositionSettings({
+				enable_drive_x = true,
+				enable_drive_y = false,
+				enable_drive_z = false,
+				strength = configs.linear_strength,
+			})
 			cable:SetAngularMotorSLERPOrientationSettings(true, configs.angular_strength)
 
 			cable:SetRenderingSettings(30, 6, 1)

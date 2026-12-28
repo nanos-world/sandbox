@@ -10,7 +10,12 @@ function Balloon:Constructor(location, rotation, tab, id, player, relative_locat
 		spawn_location = location + direction * 50
 	end
 
-	self.Super:Constructor(spawn_location, rotation, asset or "nanos-world::SM_Balloon_01", CollisionType.Normal, true, GrabMode.Disabled, CCDMode.Disabled, SpawnMode.Manual)
+	self.Super:Constructor(spawn_location, rotation, asset or "nanos-world::SM_Balloon_01", {
+		collision_type = CollisionType.Normal,
+		grab_mode = GrabMode.Disabled,
+		ccd_mode = CCDMode.Disabled,
+		spawn_mode = SpawnMode.Manual,
+	})
 
 	-- Sets Rubber Physical Material
 	self:SetPhysicalMaterial("nanos-world::PM_Rubber")
@@ -39,7 +44,16 @@ function Balloon:Constructor(location, rotation, tab, id, player, relative_locat
 		local cable = Cable(location)
 
 		-- Configures the Cable Linear Physics Limit
-		cable:SetLinearLimits(ConstraintMotion.Limited, ConstraintMotion.Limited, ConstraintMotion.Limited, max_length, 0, true, 10000, 100)
+		cable:SetLinearLimits({
+			x_motion = ConstraintMotion.Limited,
+			y_motion = ConstraintMotion.Limited,
+			z_motion = ConstraintMotion.Limited,
+			limit = max_length,
+			restitution = 0,
+			use_soft_constraint = true,
+			stiffness = 10000,
+			damping = 100,
+		})
 
 		-- Sets cable rendering settings (width = 3, pieces = 4)
 		cable:SetRenderingSettings(3, 5, 4)

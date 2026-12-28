@@ -7,7 +7,10 @@ function TV:Constructor(location, rotation)
 	location = location or Vector()
 	rotation = (rotation or Rotator()) + Rotator(0, 90, 0)
 
-	self.Super:Constructor(location, rotation, "nanos-world::SM_TV", CollisionType.Auto, true, GrabMode.Enabled, CCDMode.Auto, SpawnMode.Manual)
+	self.Super:Constructor(location, rotation, "nanos-world::SM_TV", {
+		grab_mode = GrabMode.Enabled,
+		spawn_mode = SpawnMode.Manual,
+	})
 	self:SetScale(Vector(2, 2, 2))
 	self:FinishSpawn()
 
@@ -16,16 +19,38 @@ function TV:Constructor(location, rotation)
 	local soundbox_02 = Prop(location - rotation:RotateVector(Vector(200, 0, 0)), rotation, "nanos-world::SM_HalfStack_Marshall")
 
 	-- Spawns Cables to visually connect both
-	local cable_01 = Cable(location, true, SpawnMode.Manual)
-	local cable_02 = Cable(location, true, SpawnMode.Manual)
+	local cable_01 = Cable(location, {
+		spawn_mode = SpawnMode.Manual,
+	})
+	local cable_02 = Cable(location, {
+		spawn_mode = SpawnMode.Manual,
+	})
 
-	cable_01:SetLinearLimits(ConstraintMotion.Limited, ConstraintMotion.Limited, ConstraintMotion.Limited, 10000, 0, true, 10000, 100)
+	cable_01:SetLinearLimits({
+		x_motion = ConstraintMotion.Limited,
+		y_motion = ConstraintMotion.Limited,
+		z_motion = ConstraintMotion.Limited,
+		limit = 10000,
+		restitution = 0,
+		use_soft_constraint = true,
+		stiffness = 10000,
+		damping = 100,
+	})
 	cable_01:SetRenderingSettings(2, 4, 1)
 	cable_01:SetMaterial("nanos-world::M_Default_Masked_Lit")
 	cable_01:SetMaterialColorParameter("Tint", Color.BLACK)
 	cable_01:FinishSpawn()
 
-	cable_02:SetLinearLimits(ConstraintMotion.Limited, ConstraintMotion.Limited, ConstraintMotion.Limited, 10000, 0, true, 10000, 100)
+	cable_02:SetLinearLimits({
+		x_motion = ConstraintMotion.Limited,
+		y_motion = ConstraintMotion.Limited,
+		z_motion = ConstraintMotion.Limited,
+		limit = 10000,
+		restitution = 0,
+		use_soft_constraint = true,
+		stiffness = 10000,
+		damping = 100,
+	})
 	cable_02:SetRenderingSettings(2, 4, 1)
 	cable_02:SetMaterial("nanos-world::M_Default_Masked_Lit")
 	cable_02:SetMaterialColorParameter("Tint", Color.BLACK)

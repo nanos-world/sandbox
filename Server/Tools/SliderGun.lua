@@ -22,8 +22,16 @@ function SliderGun:OnAttach(player, targeting_first_to, targeting_first_relative
 	local cable = CableUtils.SpawnCableAttached(targeting_first_to, targeting_first_relative_location, targeting_second_to, targeting_second_location, false,
 		function(cable, distance)
 			-- Configures the Cable Linear Physics Limit
-			cable:SetLinearLimits(ConstraintMotion.Free, ConstraintMotion.Locked, ConstraintMotion.Locked)
-			cable:SetAngularLimits(ConstraintMotion.Locked, ConstraintMotion.Locked, ConstraintMotion.Locked)
+			cable:SetLinearLimits({
+				x_motion = ConstraintMotion.Free,
+				y_motion = ConstraintMotion.Locked,
+				z_motion = ConstraintMotion.Locked,
+			})
+			cable:SetAngularLimits({
+				swing_1_motion = ConstraintMotion.Locked,
+				swing_2_motion = ConstraintMotion.Locked,
+				twist_motion = ConstraintMotion.Locked,
+			})
 
 			-- Sets cable rendering settings (width = 5, sides = 4)
 			cable:SetRenderingSettings(5, 4, 1)

@@ -22,7 +22,16 @@ function ElasticGun:OnElasticAttach(player, targeting_first_to, targeting_first_
 	local cable = CableUtils.SpawnCableAttached(targeting_first_to, targeting_first_relative_location, targeting_second_to, targeting_second_location, false,
 		function(cable, distance)
 			-- Configures the Cable Linear Physics Limit
-			cable:SetLinearLimits(ConstraintMotion.Limited, ConstraintMotion.Limited, ConstraintMotion.Limited, distance, configs.restitution, true, configs.stiffness, configs.damping)
+			cable:SetLinearLimits({
+				x_motion = ConstraintMotion.Limited,
+				y_motion = ConstraintMotion.Limited,
+				z_motion = ConstraintMotion.Limited,
+				limit = distance,
+				restitution = configs.restitution,
+				use_soft_constraint = true,
+				stiffness = configs.stiffness,
+				damping = configs.damping,
+			})
 
 			-- Sets cable rendering settings (width = 5, sides = 4)
 			cable:SetRenderingSettings(5, 4, 1)

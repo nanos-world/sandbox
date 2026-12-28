@@ -7,7 +7,17 @@ function Flashlight:Constructor(location, rotation, tab, id, player, is_off)
 	self.Super:Constructor(location, rotation, "nanos-world::SM_Flashlight")
 
 	-- Spawns a Point Light, with the color
-	self.light = Light(Vector(), Rotator(), Color(1, 0.6, 0.4), LightType.Spot, 1, 3000, 25, 0.975, 4000, false, true, true, 2, SpawnMode.Manual)
+	self.light = Light(Vector(), Rotator(), {
+		color = Color(1, 0.6, 0.4),
+		light_type = LightType.Spot,
+		intensity = 1,
+		attenuation_radius = 3000,
+		cone_angle = 25,
+		inner_cone_angle_percent = 0.975,
+		max_draw_distance = 4000,
+		use_inverse_squared_falloff = false,
+		spawn_mode = SpawnMode.Manual,
+	})
 	self.light:SetTextureLightProfile(LightProfile.Shattered_02)
 
 	-- Sets light to sync
@@ -19,7 +29,9 @@ function Flashlight:Constructor(location, rotation, tab, id, player, is_off)
 	self.light:FinishSpawn()
 
 	-- Attaches the lamp to the prop, offsetting 35 forwards
-	self.light:AttachTo(self, AttachmentRule.SnapToTarget, "", 0)
+	self.light:AttachTo(self, AttachmentRule.SnapToTarget, "", {
+		lifespan_when_detached = 0,
+	})
 	self.light:SetRelativeLocation(Vector(35, 0, 0))
 end
 

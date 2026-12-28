@@ -28,7 +28,9 @@ function LightGun:OnSpawnLight(player, spawn_location, relative_location, relati
 		lamp = Lamp(spawn_location, rotation, nil, nil, player, lamp_type.id, Color.RandomPalette(false))
 
 		if (entity and entity:IsValid()) then
-			lamp:AttachTo(entity, AttachmentRule.KeepWorld, "", 0)
+			lamp:AttachTo(entity, AttachmentRule.KeepWorld, "", {
+				lifespan_when_detached = 0,
+			})
 		else
 			lamp:SetGravityEnabled(false)
 		end

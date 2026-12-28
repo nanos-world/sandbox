@@ -4,7 +4,9 @@ ConfigureSpawnLimits("CCTV", "CCTVs", CCTV.GetCount, "max_cctvs")
 
 function CCTV:Constructor(location, rotation)
 	-- Spawns a TV prop
-	self.Super:Constructor(location, rotation + Rotator(0, 90, 0), "nanos-world::SM_TV", nil, nil, nil, nil, SpawnMode.Manual)
+	self.Super:Constructor(location, rotation + Rotator(0, 90, 0), "nanos-world::SM_TV", {
+		spawn_mode = SpawnMode.Manual,
+	})
 
 	-- Spawns the Camera Prop, floating where it is put so it can go on a wall or a ceiling
 	local camera_type = CCTV_CAMERAS[1]
@@ -22,8 +24,19 @@ function CCTV:Constructor(location, rotation)
 	self.camera:SetValue("Monitor", self, true)
 
 	-- Spawns a Cable
-	self.cable = Cable(location, true, SpawnMode.Manual)
-	self.cable:SetLinearLimits(ConstraintMotion.Limited, ConstraintMotion.Limited, ConstraintMotion.Limited, 10000, 0, true, 10000, 100)
+	self.cable = Cable(location, {
+		spawn_mode = SpawnMode.Manual,
+	})
+	self.cable:SetLinearLimits({
+		x_motion = ConstraintMotion.Limited,
+		y_motion = ConstraintMotion.Limited,
+		z_motion = ConstraintMotion.Limited,
+		limit = 10000,
+		restitution = 0,
+		use_soft_constraint = true,
+		stiffness = 10000,
+		damping = 100,
+	})
 	self.cable:SetMaterial("nanos-world::M_Default_Masked_Lit")
 	self.cable:SetMaterialColorParameter("Tint", Color.BLACK)
 	self.cable:SetRenderingSettings(5, 4, 1)

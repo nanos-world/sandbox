@@ -6,7 +6,10 @@ ConfigureSpawnLimits("Button", "Buttons", LogicButton.GetCount, "max_buttons")
 function LogicButton:Constructor(location, rotation, tab, id, player, switchable, style)
 	style = GetButtonStyle(style) or BUTTON_STYLES[1]
 
-	self.Super:Constructor(location, rotation, style.base, CollisionType.Auto, true, GrabMode.Enabled, CCDMode.Auto, SpawnMode.Manual)
+	self.Super:Constructor(location, rotation, style.base, {
+		grab_mode = GrabMode.Enabled,
+		spawn_mode = SpawnMode.Manual,
+	})
 	self.base_mesh = style.base
 
 	self.cooldown_timeout = nil
@@ -94,7 +97,11 @@ function LogicButton:SetStyle(player, style_id)
 			self.part:SetMesh(style.part)
 		else
 			-- Rides on the base out of the physics simulation (StaticOnly, so it never pushes the base around), only Animate moves it
-			self.part = Prop(self:GetLocation(), self:GetRotation(), style.part, CollisionType.StaticOnly, false, GrabMode.Enabled)
+			self.part = Prop(self:GetLocation(), self:GetRotation(), style.part, {
+				collision_type = CollisionType.StaticOnly,
+				gravity_enabled = false,
+				grab_mode = GrabMode.Enabled,
+			})
 			-- Selecting, grabbing or targeting the part with a tool acts on the button (see GetOwnerEntity)
 			self.part:SetValue("OwnerEntity", self, true)
 			self.part:SetMassOverride(1)
@@ -105,7 +112,9 @@ function LogicButton:SetStyle(player, style_id)
 			self.part:Subscribe("TakeDamage", function(_, damage, bone, type, from_direction, instigator, causer)
 				return self:OnTakeDamage(damage, bone, type, from_direction, instigator, causer)
 			end)
-			self.part:AttachTo(self, AttachmentRule.SnapToTarget, "", 0)
+			self.part:AttachTo(self, AttachmentRule.SnapToTarget, "", {
+				lifespan_when_detached = 0,
+			})
 		end
 
 		self.part:SetRelativeLocation(style.offset)
@@ -192,7 +201,7 @@ function LogicButton:LinkEntity(entity, show_wire, wire_color)
 	local link_data = {}
 
 	if (show_wire) then
-		local cable = Cable(self:GetLocation(), true)
+		local cable = Cable(self:GetLocation())
 		cable:SetMaterial("nanos-world::M_Default_Masked_Lit")
 		cable:SetMaterialColorParameter("Tint", wire_color or Color.BLACK)
 		cable:SetCableSettings(1, 1)

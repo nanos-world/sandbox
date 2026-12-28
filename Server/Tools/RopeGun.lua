@@ -24,7 +24,16 @@ function RopeGun:OnRopeAttach(player, targeting_first_to, targeting_first_relati
 	local cable = CableUtils.SpawnCableAttached(targeting_first_to, targeting_first_relative_location, targeting_second_to, targeting_second_location, false,
 		function(cable, distance)
 			-- Configures the Cable Linear Physics Limit
-			cable:SetLinearLimits(ConstraintMotion.Limited, ConstraintMotion.Limited, ConstraintMotion.Limited, distance, 0.25, true, 1000, 10)
+			cable:SetLinearLimits({
+				x_motion = ConstraintMotion.Limited,
+				y_motion = ConstraintMotion.Limited,
+				z_motion = ConstraintMotion.Limited,
+				limit = distance,
+				restitution = 0.25,
+				use_soft_constraint = true,
+				stiffness = 1000,
+				damping = 10,
+			})
 
 			-- Sets cable rendering settings (width = 5, sides = 4)
 			cable:SetRenderingSettings(5, 4, 1)

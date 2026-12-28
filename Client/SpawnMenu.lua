@@ -15,12 +15,39 @@ Client.SetHighlightColor(Color(0, 1, 0, 1.20), 0, HighlightMode.Always) -- Index
 Client.SetOutlineColor(Color(0, 0, 10), 2) -- Index 2
 
 -- Caches Sounds with Auto Play = false
-SoundDeleteItemFromHistory = Sound(Vector(), "nanos-world::A_Player_Eject", true, false, SoundType.UI, 0.1, 1, 400, 3600, 0, false, 0, false)
-SoundButtonHover = Sound(Vector(), "nanos-world::A_Button_Hover_Cue", true, false, SoundType.UI, 1, 1, 400, 3600, 0, false, 0, false)
-SoundButtonClick = Sound(Vector(), "nanos-world::A_Button_Click_Cue", true, false, SoundType.UI, 1, 1, 400, 3600, 0, false, 0, false)
-SoundSpawnItem = Sound(Vector(), "nanos-world::A_Button_Click_Up_Cue", true, false, SoundType.UI, 1, 1.1, 400, 3600, 0, false, 0, false)
-SoundSelectOption = Sound(Vector(), "nanos-world::A_Button_Click_Up_Cue", true, false, SoundType.UI, 1, 1.1, 400, 3600, 0, false, 0, false)
-SoundInvalidAction = Sound(Vector(), "nanos-world::A_Invalid_Action", true, false, SoundType.UI, 1, 1, 400, 3600, 0, false, 0, false)
+SoundDeleteItemFromHistory = Sound("nanos-world::A_Player_Eject", {
+	auto_destroy = false,
+	sound_type = SoundType.UI,
+	volume = 0.1,
+	auto_play = false,
+})
+SoundButtonHover = Sound("nanos-world::A_Button_Hover_Cue", {
+	auto_destroy = false,
+	sound_type = SoundType.UI,
+	auto_play = false,
+})
+SoundButtonClick = Sound("nanos-world::A_Button_Click_Cue", {
+	auto_destroy = false,
+	sound_type = SoundType.UI,
+	auto_play = false,
+})
+SoundSpawnItem = Sound("nanos-world::A_Button_Click_Up_Cue", {
+	auto_destroy = false,
+	sound_type = SoundType.UI,
+	pitch = 1.1,
+	auto_play = false,
+})
+SoundSelectOption = Sound("nanos-world::A_Button_Click_Up_Cue", {
+	auto_destroy = false,
+	sound_type = SoundType.UI,
+	pitch = 1.1,
+	auto_play = false,
+})
+SoundInvalidAction = Sound("nanos-world::A_Invalid_Action", {
+	auto_destroy = false,
+	sound_type = SoundType.UI,
+	auto_play = false,
+})
 
 
 SpawnMenu.AddInheritedClasses = function(tab, parent_class, custom_validator)

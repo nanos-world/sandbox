@@ -66,7 +66,9 @@ PukeGun.SubscribeRemote("SetCadence", PukeGun.OnSetCadence)
 PukeGun.options.veggies = function(spawn_location)
 	local mesh = PukeGun.veggies[math.random(#PukeGun.veggies)]
 
-	local prop = Prop(spawn_location, Rotator.Random(), mesh, CollisionType.Auto, true, GrabMode.Disabled, CCDMode.Auto)
+	local prop = Prop(spawn_location, Rotator.Random(), mesh, {
+		grab_mode = GrabMode.Disabled,
+	})
 	prop:SetScale(Vector(2, 2, 2))
 	prop:SetValue("DebrisLifeSpan", 2)
 	prop:SetLifeSpan(5)
@@ -83,7 +85,10 @@ end
 PukeGun.options.watermelons = function(spawn_location)
 	local mesh = "nanos-world::SM_Fruit_Watermelon_01"
 
-	local prop = Prop(spawn_location, Rotator.Random(), mesh, CollisionType.Auto, true, GrabMode.Disabled, CCDMode.Disabled)
+	local prop = Prop(spawn_location, Rotator.Random(), mesh, {
+		grab_mode = GrabMode.Disabled,
+		ccd_mode = CCDMode.Disabled,
+	})
 	prop:SetScale(Vector(2, 2, 2))
 	prop:SetValue("DebrisLifeSpan", 2)
 	prop:SetLifeSpan(5)
@@ -94,7 +99,10 @@ end
 PukeGun.options.trash_bags = function(spawn_location)
 	local mesh = "nanos-world::SM_Trash_01"
 
-	local prop = Prop(spawn_location, Rotator.Random(true), mesh, CollisionType.Auto, true, GrabMode.Disabled, CCDMode.Disabled)
+	local prop = Prop(spawn_location, Rotator.Random(true), mesh, {
+		grab_mode = GrabMode.Disabled,
+		ccd_mode = CCDMode.Disabled,
+	})
 	prop:SetScale(Vector(1.5, 1.5, 1.5))
 	prop:SetValue("DebrisLifeSpan", 2)
 	prop:SetLifeSpan(5)
@@ -112,7 +120,10 @@ PukeGun.options.propane_tanks = function(spawn_location, spawn_rotation)
 	local mesh = PukeGun.propane_tanks[math.random(#PukeGun.propane_tanks)]
 
 	local rotation = (spawn_rotation:Quaternion() * Rotator(-90, 0, 0):Quaternion()):Rotator()
-	local prop = Prop(spawn_location, rotation, mesh, CollisionType.Auto, true, GrabMode.Disabled, CCDMode.Disabled)
+	local prop = Prop(spawn_location, rotation, mesh, {
+		grab_mode = GrabMode.Disabled,
+		ccd_mode = CCDMode.Disabled,
+	})
 
 	InflameProp(prop)
 
@@ -122,14 +133,18 @@ end
 PukeGun.options.tycoon = function(spawn_location)
 	local mesh = PukeGun.tycoon[math.random(#PukeGun.tycoon)]
 
-	local prop = Prop(spawn_location, Rotator.Random(), mesh, CollisionType.Auto, true, GrabMode.Disabled, CCDMode.Auto)
+	local prop = Prop(spawn_location, Rotator.Random(), mesh, {
+		grab_mode = GrabMode.Disabled,
+	})
 	prop:SetLifeSpan(5)
 
 	return prop
 end
 
 PukeGun.options.ragdolls = function(spawn_location)
-	local character = Character(spawn_location, Rotator.Random(), "nanos-world::SK_Male", CollisionType.StaticOnly)
+	local character = Character(spawn_location, Rotator.Random(), "nanos-world::SK_Male", {
+		collision_type = CollisionType.StaticOnly,
+	})
 	character:SetLifeSpan(5)
 
 	-- Delay a little due an issue when setting ragdoll just after spawned, not making it to apply the impulse

@@ -5,7 +5,7 @@
     # contributors
     author =                "nanos world™"
     # version
-    version =               "4.10.2"
+    version =               "4.11.0"
 
 # game-mode configurations
 [game_mode]
@@ -16,7 +16,7 @@
     # whether to load all level entities on client - only enable it if your package needs to use level static meshes entities
     load_level_entities =   false
     # the game version (major.minor) at the time this package was created, for granting compatibility between breaking changes
-    compatibility_version = "1.142"
+    compatibility_version = "1.177"
     # packages requirements
     packages_requirements = [
                             "default-weapons",

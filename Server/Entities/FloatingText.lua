@@ -3,12 +3,23 @@ FloatingText = Prop.Inherit("FloatingText")
 ConfigureSpawnLimits("FloatingText", "Floating Texts", FloatingText.GetCount, "max_floating_texts")
 
 function FloatingText:Constructor(location, rotation, tab, id, player)
-	self.Super:Constructor(location, rotation + Rotator(0, 180, 0), "nanos-world::SM_Cube", CollisionType.StaticOnly, false, GrabMode.Auto, CCDMode.Auto, SpawnMode.Manual)
+	self.Super:Constructor(location, rotation + Rotator(0, 180, 0), "nanos-world::SM_Cube", {
+		collision_type = CollisionType.StaticOnly,
+		gravity_enabled = false,
+		spawn_mode = SpawnMode.Manual,
+	})
 	self:SetMaterial("nanos-world::M_None")
 	self:FinishSpawn()
 
-	self.text_render = TextRender(location, Rotator(), "nanos world!", 40, Color.WHITE, TextRenderRenderingType.Unlit, TextRenderHorizontalAlignment.Center, TextRenderVerticalAlignment.Center, "nanos-world::Font_LondrinaSolid_DistanceField", true)
-	self.text_render:AttachTo(self, AttachmentRule.SnapToTarget, "", 0)
+	self.text_render = TextRender(location, Rotator(), "nanos world!", {
+		word_size = 40,
+		rendering_type = TextRenderRenderingType.Unlit,
+		font_asset = "nanos-world::Font_LondrinaSolid_DistanceField",
+		cast_shadow = true,
+	})
+	self.text_render:AttachTo(self, AttachmentRule.SnapToTarget, "", {
+		lifespan_when_detached = 0,
+	})
 
 	self:UpdateScale()
 

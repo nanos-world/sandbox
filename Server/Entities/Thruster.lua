@@ -3,7 +3,11 @@ Thruster = Prop.Inherit("Thruster")
 ConfigureSpawnLimits("Thruster", "Thrusters", Thruster.GetCount, "max_thrusters")
 
 function Thruster:Constructor(location, rotation, particle_asset, sound_asset, force, active)
-	self.Super:Constructor(location, rotation, "nanos-world::SM_Rocket_Thruster", CollisionType.StaticOnly, true, GrabMode.Disabled, CCDMode.Auto, SpawnMode.AfterConstructor)
+	self.Super:Constructor(location, rotation, "nanos-world::SM_Rocket_Thruster", {
+		collision_type = CollisionType.StaticOnly,
+		grab_mode = GrabMode.Disabled,
+		spawn_mode = SpawnMode.AfterConstructor,
+	})
 
 	self:SetScale(Vector(0.5, 0.5, 0.5))
 

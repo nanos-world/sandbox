@@ -199,7 +199,9 @@ Player.Subscribe("VOIP", function(player, is_talking)
 	local character = player:GetControlledCharacter()
 	if (character and character.speak_animation) then
 		if (is_talking and character:GetLocation():IsNear(Client.GetLocalPlayer():GetCameraLocation(), 1000)) then
-			character:PlayAnimation(character.speak_animation, AnimationSlotType.Head, true)
+			character:PlayAnimation(character.speak_animation, AnimationSlotType.Head, {
+				loop_indefinitely = true,
+			})
 		else
 			character:StopAnimation(character.speak_animation)
 		end

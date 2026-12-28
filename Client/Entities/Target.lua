@@ -41,10 +41,19 @@ function Target:OnKnockDown()
 	local style = GetTargetStyle(self:GetValue("Style")) or TARGET_STYLES[1]
 	local up = self:GetRotation():GetUpVector()
 
-	Sound(self:GetLocation() + up * style.top * 0.8, TARGET_CLANG, false, true, SoundType.SFX, TARGET_CLANG_VOLUME, 2, 100, TARGET_CLANG_RANGE)
+	Sound(self:GetLocation() + up * style.top * 0.8, TARGET_CLANG, {
+		volume = TARGET_CLANG_VOLUME,
+		pitch = 2,
+		inner_radius = 100,
+		falloff_distance = TARGET_CLANG_RANGE,
+	})
 
 	local score_location = self:GetLocation() + up * (style.top + 20)
-	local score = TextRender(score_location, Rotator(), "+1", 50, SCORE_COLOR, TextRenderRenderingType.UnlitCameraAligned)
+	local score = TextRender(score_location, Rotator(), "+1", {
+		word_size = 50,
+		color = SCORE_COLOR,
+		rendering_type = TextRenderRenderingType.UnlitCameraAligned,
+	})
 	score:TranslateTo(score_location + Vector(0, 0, 80), 0.9)
 	score:SetLifeSpan(1)
 end

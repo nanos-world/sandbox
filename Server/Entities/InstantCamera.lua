@@ -3,7 +3,9 @@ InstantCamera = Prop.Inherit("InstantCamera")
 ConfigureSpawnLimits("InstantCamera", "Instant Cameras", InstantCamera.GetCount, "max_instant_cameras")
 
 function InstantCamera:Constructor(location, rotation)
-	self.Super:Constructor(location or Vector(), (rotation or Rotator()) + Rotator(0, 90, 0), "nanos-world::SM_InstantCamera", CollisionType.Auto, true, GrabMode.Auto, CCDMode.Auto, SpawnMode.AfterConstructor)
+	self.Super:Constructor(location or Vector(), (rotation or Rotator()) + Rotator(0, 90, 0), "nanos-world::SM_InstantCamera", {
+		spawn_mode = SpawnMode.AfterConstructor,
+	})
 	self:SetScale(Vector(1.25))
 end
 

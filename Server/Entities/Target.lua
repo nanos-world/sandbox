@@ -23,7 +23,10 @@ local RISE = { { -40, 0.35 }, { 6, 0.3 }, { -3, 0.15 }, { 0, 0.12 } }
 
 -- The plate's front is its local +Y, so rotation is turned +90 yaw to make the plate face along rotation's forward (towards whoever spawned it)
 function Target:Constructor(location, rotation, style, reset_time)
-	self.Super:Constructor(location or Vector(), (rotation or Rotator()) + Rotator(0, 90, 0), "nanos-world::SM_PG_TargetBase", CollisionType.Auto, true, GrabMode.Enabled, CCDMode.Auto, SpawnMode.Manual)
+	self.Super:Constructor(location or Vector(), (rotation or Rotator()) + Rotator(0, 90, 0), "nanos-world::SM_PG_TargetBase", {
+		grab_mode = GrabMode.Enabled,
+		spawn_mode = SpawnMode.Manual,
+	})
 
 	-- The Spawn Menu calls it with (location, rotation, tab, id, player), so anything that is not a known style or a number falls back to the defaults
 	style = GetTargetStyle(style) and style or TARGET_STYLES[1].id
@@ -37,7 +40,11 @@ function Target:Constructor(location, rotation, style, reset_time)
 
 	-- The plate rides on the stand, so moving the stand carries it along; it is out of the physics simulation, only the animation moves it
 	-- StaticOnly: swinging down it would otherwise push the simulating stand into the floor, shots (traces) still hit it
-	self.plate = Prop(self:GetLocation(), self:GetRotation(), "nanos-world::SM_PG_" .. style .. "_Plate", CollisionType.StaticOnly, false, GrabMode.Disabled)
+	self.plate = Prop(self:GetLocation(), self:GetRotation(), "nanos-world::SM_PG_" .. style .. "_Plate", {
+		collision_type = CollisionType.StaticOnly,
+		gravity_enabled = false,
+		grab_mode = GrabMode.Disabled,
+	})
 	-- Selecting, grabbing or targeting the plate with a tool acts on the stand (see GetOwnerEntity)
 	self.plate:SetValue("OwnerEntity", self, true)
 	-- Attached to a simulating stand its body is welded to the stand's, so a push on the plate would move the stand too
@@ -51,7 +58,9 @@ function Target:Constructor(location, rotation, style, reset_time)
 		end
 		return false
 	end)
-	self.plate:AttachTo(self, AttachmentRule.SnapToTarget, "", 0)
+	self.plate:AttachTo(self, AttachmentRule.SnapToTarget, "", {
+		lifespan_when_detached = 0,
+	})
 	self.plate:SetRelativeLocation(Vector(0, 0, HINGE_Z))
 
 	self:SetValue("Plate", self.plate, true)

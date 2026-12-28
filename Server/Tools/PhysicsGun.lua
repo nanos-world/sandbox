@@ -11,8 +11,13 @@ function PhysicsGun:Constructor(location, rotation)
 	self:SetHandlingMode(HandlingMode.DoubleHandedWeapon)
 
 	-- Spawns a Beam Particle and attaches it to the weapon
-	self.beam_particle = Particle(Vector(), Rotator(), "nanos-world::P_Beam", false, false)
-	self.beam_particle:AttachTo(self, AttachmentRule.SnapToTarget, "muzzle", 0)
+	self.beam_particle = Particle(Vector(), Rotator(), "nanos-world::P_Beam", {
+		auto_destroy = false,
+		auto_activate = false,
+	})
+	self.beam_particle:AttachTo(self, AttachmentRule.SnapToTarget, "muzzle", {
+		lifespan_when_detached = 0,
+	})
 
 	-- Sets the Color and some settings to make it pretty
 	self.beam_particle:SetParameterColor("BeamColor", Color(0, 0, 0.05, 1))

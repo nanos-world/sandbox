@@ -21,7 +21,9 @@ function SpawnHistory.HistoryUndoTick(delta_time)
 end
 
 function SpawnHistory.OnDestroyedItem(location)
-	Sound(location, "nanos-world::A_Player_Eject", false, true, SoundType.SFX, 0.3)
+	Sound(location, "nanos-world::A_Player_Eject", {
+		volume = 0.3,
+	})
 	Particle(location + Vector(0, 0, 30), Rotator(), "nanos-world::P_OmnidirectionalBurst")
 end
 

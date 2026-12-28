@@ -43,7 +43,10 @@ PhysicsGun.quaternion_mouse_move_y = Quat(0, 0, 0, 1) -- Cache it for performanc
 
 
 function PhysicsGun:OnSpawn()
-	self.target_particle = Particle(Vector(), Rotator(), "nanos-world::P_Fountain", false, false)
+	self.target_particle = Particle(Vector(), Rotator(), "nanos-world::P_Fountain", {
+		auto_destroy = false,
+		auto_activate = false,
+	})
 	self.target_particle:SetParameterColor("Color", Color(0, 0, 50, 0.5))
 	self.target_particle:SetParameterFloat("VelocityConeAngle", 60)
 	self.target_particle:SetParameterFloat("MaxSize", 4)
@@ -130,9 +133,15 @@ function PhysicsGun:OnPickUpObject(object, is_grabbing)
 
 	-- Spawns a sound for grabbing/ungrabbing it
 	if (is_grabbing) then
-		Sound(object:GetLocation(), "nanos-world::A_VR_Grab", false, true, SoundType.SFX, 0.25, 0.9)
+		Sound(object:GetLocation(), "nanos-world::A_VR_Grab", {
+			volume = 0.25,
+			pitch = 0.9,
+		})
 	else
-		Sound(object:GetLocation(), "nanos-world::A_VR_Ungrab", false, true, SoundType.SFX, 0.25, 0.9)
+		Sound(object:GetLocation(), "nanos-world::A_VR_Ungrab", {
+			volume = 0.25,
+			pitch = 0.9,
+		})
 	end
 
 	if (self == PhysicsGun.weapon) then
@@ -210,8 +219,13 @@ function TryPickUpObject()
 		PhysicsGun.picking_object = trace_result_entity
 
 		-- Spawns a 'gravitating' sound attached to the gravitated object
-		PhysicsGun.grabbed_sound = Sound(Vector(), "nanos-world::A_VR_Object_Grabbed_Loop", false, false, SoundType.SFX, 0.25)
-		PhysicsGun.grabbed_sound:AttachTo(PhysicsGun.picking_object, AttachmentRule.SnapToTarget, "", 0)
+		PhysicsGun.grabbed_sound = Sound(Vector(), "nanos-world::A_VR_Object_Grabbed_Loop", {
+			auto_destroy = false,
+			volume = 0.25,
+		})
+		PhysicsGun.grabbed_sound:AttachTo(PhysicsGun.picking_object, AttachmentRule.SnapToTarget, "", {
+			lifespan_when_detached = 0,
+		})
 
 		-- Calculates the offset of the hit and the center of the object
 		PhysicsGun.picking_object_relative_location = PhysicsGun.picking_object:GetRotation():UnrotateVector(PhysicsGun.picking_object:GetLocation() - trace_result.Location)
@@ -265,7 +279,10 @@ function PhysicsGunKeyPress(key_name)
 		PhysicsGun.accumulated_rotation_y = 0
 
 		if (PhysicsGun.is_rotating_object and PhysicsGun.picking_object) then
-			Sound(PhysicsGun.picking_object:GetLocation(), "nanos-world::A_Object_Snaps_To_Grid", false, true, SoundType.SFX, 0.05, 0.5)
+			Sound(PhysicsGun.picking_object:GetLocation(), "nanos-world::A_Object_Snaps_To_Grid", {
+				volume = 0.05,
+				pitch = 0.5,
+			})
 		end
 
 		return
@@ -317,7 +334,10 @@ function PhysicsGunMouseMove(delta_x, delta_y, mouse_x, mouse_y)
 			local has_accumulated_enough_y = math.abs(PhysicsGun.accumulated_rotation_y) > 1
 
 			if (has_accumulated_enough_x or has_accumulated_enough_y) then
-				Sound(PhysicsGun.picking_object:GetLocation(), "nanos-world::A_Object_Snaps_To_Grid", false, true, SoundType.SFX, 0.05, 0.5)
+				Sound(PhysicsGun.picking_object:GetLocation(), "nanos-world::A_Object_Snaps_To_Grid", {
+					volume = 0.05,
+					pitch = 0.5,
+				})
 
 				if (has_accumulated_enough_x) then
 					local diff = PhysicsGun.accumulated_rotation_x > 0 and PhysicsGun.quaternion_rotate_right or PhysicsGun.quaternion_rotate_left
