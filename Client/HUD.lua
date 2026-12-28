@@ -22,13 +22,11 @@ function UpdateLocalCharacter(character)
 		character:Subscribe("EnterVehicle", OnCharacterEnterVehicle)
 		character:Subscribe("LeaveVehicle", OnCharacterLeaveVehicle)
 
-		-- Try to get if the character is holding any weapon
+		-- Try to get if the character is holding anything
 		local current_picked_item = character:GetPicked()
 
 		-- If so, update the UI
-		if (current_picked_item and current_picked_item:IsA(Weapon) and not current_picked_item:IsA(ToolGun)) then
-			UpdateAmmo(true, current_picked_item:GetAmmoClip(), current_picked_item:GetAmmoBag())
-		end
+		if (current_picked_item) then OnCharacterPickup(character, current_picked_item) end
 	end
 
 	-- Updates the UI with the current character's health
@@ -52,6 +50,10 @@ function SetupLocalPlayer(local_player)
 		character:Unsubscribe("Drop", OnCharacterDrop)
 		character:Unsubscribe("EnterVehicle", OnCharacterEnterVehicle)
 		character:Unsubscribe("LeaveVehicle", OnCharacterLeaveVehicle)
+
+		-- Clears the UI of the held item
+		local current_picked_item = character:IsA(Character) and character:GetPicked()
+		if (current_picked_item) then OnCharacterDrop(character, current_picked_item) end
 
 		-- Removes Possessed Characters Item entries from Context Menu
 		ContextMenu.RemoveItems("possessed_character")

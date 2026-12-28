@@ -73,10 +73,8 @@ function SpawnHistory.DeleteItemFromHistory(player, index)
 	if (is_item_valid) then
 		-- If it's currently in the player's inventory, skips it but keep it in the history and tries the next one
 		local character = player:GetControlledCharacter()
-		for _, item in ipairs(character and Sandbox.Inventory.GetItems(character) or {}) do
-			if (item == history_item) then
-				return SpawnHistory.DeleteItemFromHistory(player, index - 1)
-			end
+		if (character and Sandbox.Inventory.HasItem(character, history_item)) then
+			return SpawnHistory.DeleteItemFromHistory(player, index - 1)
 		end
 	end
 

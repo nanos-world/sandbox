@@ -158,9 +158,11 @@ By default players only have the item in their hands, and getting another one fr
 
 | Function | Description |
 |---|---|
-| `Give(character, item, options?)` | Gives an item to the Character, `{ equip = true }` to hold it right away |
-| `Remove(character, item)` | Removes an item from the Character and drops it |
-| `GetItems(character)` | Returns the list of items of the Character, including the one in the hands |
+| `Give(character, item)` | Called when a player gets a weapon or tool from the Spawn Menu, to put it in the hands. What happens to the other items is up to you |
+| `HasItem(character, item)` | Returns `true` if the entity is in the inventory, so the undo (`Z`) skips it |
+| `Transfer(character, new_character)` | Called when a player changes the Character, right before the old one is destroyed. Moves everything to the new one |
+
+You can store the items the way you want. If `Give` destroys the entity to keep only its data, it just doesn't go to the undo history.
 
 ```lua
 -- Server side
